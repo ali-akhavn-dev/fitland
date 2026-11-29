@@ -4,6 +4,7 @@ import ProductInfo from "@/features/products/components/details/ProductInfo";
 import ProductNavigation from "@/features/products/components/details/ProductNavigation";
 import useProduct from "@/features/products/hooks/useProduct";
 import ProductDescription from "@/features/products/components/details/ProductDescription";
+import ProductFeatures from "@/features/products/components/details/ProductFeatures";
 
 function ProductDetailsPage() {
   const { productSlug } = useParams();
@@ -17,7 +18,7 @@ function ProductDetailsPage() {
         <div className="container">
           <ProductInfo product={product} />
           <ProductNavigation />
-
+          <ProductFeatures customFields={product?.customFields} />
           <ProductDescription description={product?.description} />
         </div>
       </>
