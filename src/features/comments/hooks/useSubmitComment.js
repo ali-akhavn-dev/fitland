@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import { toast } from "sonner";
 
@@ -14,7 +14,7 @@ function useSubmitComment(productId) {
   const [isSubmitting, setIsSubmitting] = useState(null);
   const [error, setError] = useState(null);
 
-  // const location = useLocation();
+  const location = useLocation();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
 
@@ -47,7 +47,11 @@ function useSubmitComment(productId) {
   const handleSendComment = async () => {
     if (!user) {
       toast.warning("برای ثبت نظر باید لاگین کنید", {
-        action: { label: "ورود به حساب", onClick: () => navigate(`/auth`) },
+        action: {
+          label: "ورود به حساب",
+          onClick: () =>
+            navigate(`/auth?redirect=${encodeURIComponent(location.pathname)}`),
+        },
       });
       return;
     }

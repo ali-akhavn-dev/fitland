@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useOutletContext } from "react-router";
+import {
+  useLocation,
+  useNavigate,
+  useOutletContext,
+  useSearchParams,
+} from "react-router";
 
 import { toast } from "sonner";
 
@@ -8,6 +13,7 @@ import { replaceClass, validateSchema } from "@/utils/helper";
 import { getValidationIssues } from "../utils";
 import { registerSchema } from "../validator/schema";
 import { OTP_LENGTH } from "@/constants/auth";
+import { isSafeRedirect } from "@/utils/url";
 
 function useRegister() {
   const [register, setRegister] = useState({
@@ -22,11 +28,18 @@ function useRegister() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get("redirect");
 
   useEffect(() => {
     const isRegisterPath = location.pathname.includes("register");
     if (isRegisterPath && !isSentOtp) {
-      navigate("/auth", { replace: true });
+      navigate(
+        isSafeRedirect(redirectTo)
+          ? `/auth?redirect=${encodeURIComponent(redirectTo)}`
+          : "/auth",
+        { replace: true },
+      );
     }
   }, []);
 
@@ -46,7 +59,7 @@ function useRegister() {
       const res = await authService.register(register);
 
       toast.success(res.message);
-      navigate("/");
+      navigate(isSafeRedirect(redirectTo) ? redirectTo : "/");
     } catch (err) {
       toast.error(err.data.message);
     }

@@ -1,11 +1,14 @@
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 import RegisterInput from "./RegisterInput";
 import useRegister from "../hooks/useRegister";
 import BackButton from "./BackButton";
 import Checkbox from "@/components/ui/Checkbox";
+import { isSafeRedirect } from "@/utils/url";
 
 function RegisterForm() {
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get("redirect");
   const {
     register,
     handleRegister,
@@ -69,7 +72,14 @@ function RegisterForm() {
         </div>
       </form>
 
-      <BackButton to="/auth/login" onClick={resetRegister} />
+      <BackButton
+        to={
+          isSafeRedirect(redirectTo)
+            ? `/auth/login?redirect=${encodeURIComponent(redirectTo)}`
+            : "/auth/login"
+        }
+        onClick={resetRegister}
+      />
     </div>
   );
 }
