@@ -1,6 +1,7 @@
 import Spinner from "@/components/ui/Icon/Spinner";
 import FloatingTextArea from "@/components/ui/Input/FloatingTextArea";
 import useSubmitComment from "../hooks/useSubmitComment";
+import CommentRating from "./CommentRating";
 
 function CommentForm({ productId }) {
   const {
@@ -23,7 +24,7 @@ function CommentForm({ productId }) {
       </div>
 
       <div className="flex-between mt-4 lg:mt-6">
-        {/* <CommentRating rating={rating} setRating={setRating} /> */}
+        <CommentRating rating={rating} setRating={setRating} />
         <button
           disabled={isSubmitting}
           onClick={handleSendComment}
