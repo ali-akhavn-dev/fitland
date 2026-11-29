@@ -1,6 +1,9 @@
-import ProductInfo from "@/features/products/components/details/ProductInfo";
-import useProduct from "@/features/products/hooks/useProduct";
 import { useParams } from "react-router";
+
+import ProductInfo from "@/features/products/components/details/ProductInfo";
+import ProductNavigation from "@/features/products/components/details/ProductNavigation";
+import useProduct from "@/features/products/hooks/useProduct";
+import ProductDescription from "@/features/products/components/details/ProductDescription";
 
 function ProductDetailsPage() {
   const { productSlug } = useParams();
@@ -13,6 +16,9 @@ function ProductDetailsPage() {
       <>
         <div className="container">
           <ProductInfo product={product} />
+          <ProductNavigation />
+
+          <ProductDescription description={product?.description} />
         </div>
       </>
     )
