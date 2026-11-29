@@ -1,5 +1,6 @@
-import Star from "@/components/ui/Icon/Star";
+import { useEffect, useState } from "react";
 
+import Star from "@/components/ui/Icon/Star";
 import { formatPrice, getDiscountedPrice } from "@/utils/helper";
 import ProductGallery from "./ProductGallery";
 import ProductSizes from "./ProductSizes";
@@ -19,7 +20,17 @@ function ProductInfo({ product }) {
     availableColors,
   } = product;
 
+  const [selectedColor, setSelectedColor] = useState(null);
+  const [selectedSize, setSelectedSize] = useState(null);
+
   const finalPrice = getDiscountedPrice(price, discount);
+  const selectedVariant = { color: selectedColor, size: selectedSize };
+
+  useEffect(() => {
+    const selectableVariant = variants.find((variant) => variant.stock > 0);
+    setSelectedColor(selectableVariant?.color ?? null);
+    setSelectedSize(selectableVariant?.size ?? null);
+  }, [variants]);
 
   return (
     <section className="flex-between flex-col lg:flex-row gap-5 lg:gap-6 select-none mt-8 mb-8 lg:mb-22.5">
@@ -63,11 +74,25 @@ function ProductInfo({ product }) {
           )}
         </div>
 
-        <ProductSizes availableSizes={availableSizes} />
+        <ProductSizes
+          selectedColor={selectedColor}
+          selectedSize={selectedSize}
+          setSelectedSize={setSelectedSize}
+          variants={variants}
+          availableSizes={availableSizes}
+          availableColors={availableColors}
+        />
 
-        <ProductColors availableColors={availableColors} />
+        <ProductColors
+          selectedSize={selectedSize}
+          selectedColor={selectedColor}
+          setSelectedColor={setSelectedColor}
+          variants={variants}
+          availableColors={availableColors}
+          availableSizes={availableSizes}
+        />
 
-        <ProductActions />
+        <ProductActions product={product} variant={selectedVariant} />
       </div>
     </section>
   );
