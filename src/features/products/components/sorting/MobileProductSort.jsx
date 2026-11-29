@@ -46,7 +46,7 @@ function MobileProductSort({ showSortButton }) {
         </button>
       )}
       <div
-        className={`${!isOpen ? "translate-y-full" : ""} lg:hidden fixed left-0 right-0 top-4/10 z-20 bottom-0 bg-white rounded-t-medium transition-all duration-250`}
+        className={`${!isOpen ? "translate-y-full" : ""} lg:hidden fixed left-0 right-0 top-4/10 z-50 bottom-0 bg-white rounded-t-medium transition-all duration-250`}
       >
         <div className="flex-between border-b border-ededed p-5">
           <span className="text-base font-IRANSansX-DemiBold">
@@ -79,7 +79,7 @@ function MobileProductSort({ showSortButton }) {
       <div
         id="overlay"
         onClick={closeProductSort}
-        className={`${isOpen ? "visible opacity-100" : "invisible opacity-0"} fixed inset-0 z-10 lg:hidden backdrop-blur-[2px] bg-[rgba(0,0,0,0.4)] transition-all duration-250`}
+        className={`${isOpen ? "visible opacity-100" : "invisible opacity-0"} fixed inset-0 z-40 lg:hidden backdrop-blur-[2px] bg-[rgba(0,0,0,0.4)] transition-all duration-250`}
       ></div>
     </>
   );

@@ -27,7 +27,7 @@ function DropdownSearchBox({
 
   return (
     <div
-      className={`search-dropdown absolute inset-x-0 ${status === "success" ? "h-[514px] -bottom-[515px] lg:h-[570px] lg:-bottom-[571px] space-y-6" : "h-76 -bottom-76 lg:h-64 lg:-bottom-[257px] space-y-8"} z-50 overflow-auto rounded-b-medium p-6 pb-10 border-x border-b border-cbcbcb bg-white`}
+      className={`search-dropdown absolute inset-x-0 z-50 ${status === "success" ? "h-[514px] -bottom-[515px] lg:h-[570px] lg:-bottom-[571px] space-y-6" : "h-76 -bottom-76 lg:h-64 lg:-bottom-[257px] space-y-8"} overflow-auto rounded-b-medium p-6 pb-10 border-x border-b border-cbcbcb bg-white`}
     >
       {status === "idle" && (
         <>

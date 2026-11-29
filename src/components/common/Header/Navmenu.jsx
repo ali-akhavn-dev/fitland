@@ -106,7 +106,7 @@ function Navmenu({ onToggle, isOpen }) {
       <div
         onClick={onToggle}
         id="overlay"
-        className={`fixed inset-0 z-10 ${!isOpen ? "invisible opacity-0" : ""} transition-all backdrop-blur-[2px] bg-[rgba(0,0,0,0.4)]`}
+        className={`fixed inset-0 z-40 ${!isOpen ? "invisible opacity-0" : ""} transition-all backdrop-blur-[2px] bg-[rgba(0,0,0,0.4)]`}
       ></div>
     </div>
   );
