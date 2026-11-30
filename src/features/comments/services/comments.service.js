@@ -5,7 +5,7 @@ const submitComment = async (body) => {
   return data;
 };
 
-const getAllComments = async (productId, cursor, limit, controller) => {
+const getAllComments = async (productId, cursor, limit, signal) => {
   const query = new URLSearchParams();
 
   if (cursor) {
@@ -14,10 +14,8 @@ const getAllComments = async (productId, cursor, limit, controller) => {
   query.set("productId", productId);
   query.set("limit", limit);
 
-  const { data } = await api.get(`comments?${query.toString()}`, {
-    signal: controller.signal,
-  });
+  const { data } = await api.get(`comments?${query.toString()}`, { signal });
   return data;
 };
 
-export { submitComment, getAllComments }
+export { submitComment, getAllComments };
