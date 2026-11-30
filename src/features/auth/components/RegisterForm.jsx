@@ -1,14 +1,14 @@
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 
 import RegisterInput from "./RegisterInput";
 import useRegister from "../hooks/useRegister";
 import BackButton from "./BackButton";
 import Checkbox from "@/components/ui/Checkbox";
-import { isSafeRedirect } from "@/utils/url";
+import useRedirect from "@/hooks/useRedirect";
 
 function RegisterForm() {
-  const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirect");
+  const { getRedirectHref } = useRedirect();
+
   const {
     register,
     handleRegister,
@@ -16,6 +16,8 @@ function RegisterForm() {
     handleBlur,
     resetRegister,
   } = useRegister();
+
+  const redirectHref = getRedirectHref("/auth/login");
 
   return (
     <div className="auth-form-wrapper">
@@ -72,14 +74,7 @@ function RegisterForm() {
         </div>
       </form>
 
-      <BackButton
-        to={
-          isSafeRedirect(redirectTo)
-            ? `/auth/login?redirect=${encodeURIComponent(redirectTo)}`
-            : "/auth/login"
-        }
-        onClick={resetRegister}
-      />
+      <BackButton to={redirectHref} onClick={resetRegister} />
     </div>
   );
 }

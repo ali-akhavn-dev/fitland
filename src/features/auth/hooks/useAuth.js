@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { useLocation } from "react-router";
 
 import { toast } from "sonner";
 
@@ -9,7 +9,7 @@ import { validateSchema } from "@/utils/helper";
 import { OTP_LENGTH } from "@/constants/auth";
 import { otpSchema } from "../validator/schema";
 import useCountdown from "./useCountdown";
-import { isSafeRedirect } from "@/utils/url";
+import useRedirect from "@/hooks/useRedirect";
 
 function useAuth() {
   const [isSentOtp, setIsSentOtp] = useState(false);
@@ -19,22 +19,17 @@ function useAuth() {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(null);
 
-  const navigate = useNavigate();
   const location = useLocation();
-  const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirect");
+
+  const { navigateSafeToAuth, navigateSafeBack } = useRedirect();
+
   const { restartCountdown, resetCountdown, getFormattedCounter, isExpired } =
     useCountdown(120);
 
   useEffect(() => {
     const isLoginPath = location.pathname.includes("login");
     if (isLoginPath && !isSentOtp) {
-      navigate(
-        isSafeRedirect(redirectTo)
-          ? `/auth?redirect=${encodeURIComponent(redirectTo)}`
-          : "/auth",
-        { replace: true },
-      );
+      navigateSafeToAuth("/auth", true);
     }
   }, []);
 
@@ -45,8 +40,6 @@ function useAuth() {
       return setError(true);
     }
 
-    console.log(redirectTo);
-
     setIsLoading(true);
     try {
       const { data } = await authService.sendOTP({
@@ -56,11 +49,8 @@ function useAuth() {
       setIsSentOtp(true);
       restartCountdown();
       setIdentifierType(data.type);
-      navigate(
-        isSafeRedirect(redirectTo)
-          ? `/auth/login?redirect=${encodeURIComponent(redirectTo)}`
-          : "/auth/login",
-      );
+
+      navigateSafeToAuth("/auth/login", true);
     } catch (err) {
       toast.error(err?.data.message || "مشکلی پیش آمده، دوباره تلاش کنید");
     } finally {
@@ -83,16 +73,10 @@ function useAuth() {
       resetCountdown();
       toast.success(res.message);
       if (res.data.isNewUser) {
-        return navigate(
-          isSafeRedirect(redirectTo)
-            ? `/auth/register?redirect=${encodeURIComponent(redirectTo)}`
-            : "/auth/register",
-          { replace: true },
-        );
+        return navigateSafeToAuth("/auth/register", true);
       }
-      navigate(isSafeRedirect(redirectTo) ? redirectTo : "/", {
-        replace: true,
-      });
+
+      navigateSafeBack(true);
     } catch (err) {
       toast.error(err?.data.message || "مشکلی پیش آمده، دوباره تلاش کنید");
     } finally {

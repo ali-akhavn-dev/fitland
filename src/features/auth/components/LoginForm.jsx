@@ -1,4 +1,4 @@
-import { Link, useOutletContext, useSearchParams } from "react-router";
+import { Link, useOutletContext } from "react-router";
 
 import OtpInputs from "./OtpInputs";
 import { OTP_LENGTH } from "@/constants/auth";
@@ -6,10 +6,11 @@ import { getErrorType } from "../utils";
 import Spinner from "@/components/ui/Icon/Spinner";
 import BackButton from "./BackButton";
 import LoginInput from "./LoginInput";
-import { isSafeRedirect } from "@/utils/url";
+import useRedirect from "@/hooks/useRedirect";
 
 function LoginForm() {
-  const [searchParams] = useSearchParams();
+  const { getRedirectHref } = useRedirect();
+
   const {
     isSentOtp,
     identifier,
@@ -26,7 +27,7 @@ function LoginForm() {
     isLoading,
   } = useOutletContext();
 
-  const redirectTo = searchParams.get("redirect");
+  const redirectHref = getRedirectHref("/auth");
 
   const handleResendOTP = (e) => {
     e.preventDefault();
@@ -105,16 +106,7 @@ function LoginForm() {
         )}
       </form>
 
-      {isSentOtp && (
-        <BackButton
-          to={
-            isSafeRedirect(redirectTo)
-              ? `/auth?redirect=${encodeURIComponent(redirectTo)}`
-              : "/auth"
-          }
-          onClick={resetLogin}
-        />
-      )}
+      {isSentOtp && <BackButton to={redirectHref} onClick={resetLogin} />}
     </div>
   );
 }
