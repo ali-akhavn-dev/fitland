@@ -5,8 +5,8 @@ const getAllProducts = async (query, signal) => {
   return data;
 };
 
-const getRelatedProducts = async (slug) => {
-  const { data } = await api.get(`/products/${slug}/related`);
+const getRelatedProducts = async (slug, signal) => {
+  const { data } = await api.get(`/products/${slug}/related`, { signal });
   return data;
 };
 
