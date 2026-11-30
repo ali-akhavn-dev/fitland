@@ -19,7 +19,8 @@ function FloatingTextArea({ label, value, name, onChange = () => {} }) {
         name={name}
         value={value}
         onChange={(e) => handleTextChange(e.target.value)}
-        className="w-full min-h-12 h-12 lg:min-h-36.5 px-2 py-2 border border-adadad bg-white text-404040 rounded-small outline-secondary peer"
+        rows={3}
+        className="w-full min-h-20 md:min-h-36 px-2 py-2 border border-adadad bg-white text-404040 rounded-small outline-secondary peer"
       ></textarea>
 
       <label

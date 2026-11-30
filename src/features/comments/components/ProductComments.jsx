@@ -21,7 +21,7 @@ function ProductComments({ productId }) {
   return (
     <section
       id="comments"
-      className={`flex flex-col lg:flex ${comments.length ? "lg:justify-between" : "lg:justify-end"} lg:flex-row gap-5 mt-8 mb-15 lg:mb-35`}
+      className={`flex flex-col lg:flex ${comments.length ? "lg:justify-between" : "lg:justify-end"} lg:flex-row gap-8 mt-8 mb-15 lg:mb-35`}
     >
       {/* Comments */}
       {loading && (
@@ -44,18 +44,21 @@ function ProductComments({ productId }) {
             <Button
               onClick={loadMoreComments}
               text={loadingMore ? <Spinner size={20} /> : "مشاهده بیشتر"}
-              className={`w-max h-10 px-6 mx-auto mt-8 text-sm text-white`}
+              className={`w-max h-9 md:h-10 px-3 md:px-6 mx-auto mt-8 text-xs md:text-sm text-white`}
             ></Button>
           )}
         </div>
       )}
 
       {/* submit Comment */}
-      <div className="w-full xl:w-[392px]">
+      <div className="w-full lg:w-[392px]">
         <div className="sticky top-8">
           <h3 className="lg:font-IRANSansX-DemiBold lg:text-lg pb-2.5 border-b border-d9d9d9 text-neutral-black">
             نظرت رو برامون بنویس
           </h3>
+          <p className="text-868686 text-sm mt-3">
+            ایمیل شما نشان داده نمی‌شود.
+          </p>
 
           <CommentForm productId={productId} />
         </div>
