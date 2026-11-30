@@ -170,6 +170,10 @@
   @apply absolute top-1/2 left-0 -translate-y-1/2;
 }
 
+@utility absolute-x-center {
+  @apply absolute top-0 left-1/2 -translate-x-1/2;
+}
+
 /* ========== Components ========== */
 @layer components {
   .btn {

@@ -25,7 +25,7 @@ function useComments(productId, limit = 3) {
       if (signal.aborted) return;
 
       const newComments = res.data.comments;
-      console.log(newComments)
+
       if (res.success) {
         setComments((prev) =>
           hasLoadMore ? [...prev, ...newComments] : newComments,
@@ -55,7 +55,6 @@ function useComments(productId, limit = 3) {
     console.log(pagination.nextCursor);
     fetchComments(pagination.nextCursor);
   };
-
 
   useEffect(() => {
     fetchComments();
