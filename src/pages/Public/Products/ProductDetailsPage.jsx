@@ -6,6 +6,7 @@ import useProduct from "@/features/products/hooks/useProduct";
 import ProductDescription from "@/features/products/components/details/ProductDescription";
 import ProductFeatures from "@/features/products/components/details/ProductFeatures";
 import ProductComments from "@/features/comments/components/ProductComments";
+import RelatedProducts from "@/features/products/components/details/RelatedProducts";
 
 function ProductDetailsPage() {
   const { productSlug } = useParams();
@@ -22,6 +23,7 @@ function ProductDetailsPage() {
           <ProductFeatures customFields={product?.customFields} />
           <ProductDescription description={product?.description} />
           <ProductComments productId={product?._id} />
+          <RelatedProducts />
         </div>
       </>
     )
