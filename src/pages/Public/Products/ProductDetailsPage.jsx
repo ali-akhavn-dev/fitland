@@ -7,6 +7,7 @@ import ProductDescription from "@/features/products/components/details/ProductDe
 import ProductFeatures from "@/features/products/components/details/ProductFeatures";
 import ProductComments from "@/features/comments/components/ProductComments";
 import RelatedProducts from "@/features/products/components/details/RelatedProducts";
+import BenefitsSection from "@/components/templates/Home/BenefitsSection";
 
 function ProductDetailsPage() {
   const { productSlug } = useParams();
@@ -25,6 +26,7 @@ function ProductDetailsPage() {
           <ProductComments productId={product?._id} />
           <RelatedProducts />
         </div>
+        <BenefitsSection className="my-20" />
       </>
     )
   );

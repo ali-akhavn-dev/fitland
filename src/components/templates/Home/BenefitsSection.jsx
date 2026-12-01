@@ -2,10 +2,10 @@ import { Home, Paypal, TruckTick } from "iconsax-reactjs";
 
 import BenefitCard from "./BenefitCard";
 
-function BenefitsSection({ customClass = "" }) {
+function BenefitsSection({ className = "" }) {
   return (
     <div
-      className={`flex-center flex-col lg:flex-row gap-6 text-secondary bg-secondary-0 py-8 mt-8 md:mt-15 lg:mt-20 mb-6 lg:mb-8 ${customClass}`}
+      className={`flex-center flex-col lg:flex-row gap-6 text-secondary bg-secondary-0 py-8 mt-8 md:mt-15 lg:mt-20 mb-6 lg:mb-8 ${className}`}
     >
       <div className="flex-center gap-6">
         <BenefitCard
