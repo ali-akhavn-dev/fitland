@@ -31,6 +31,7 @@
 
 - [About FitLand](#about-fitland)
 - [Features](#features)
+- [Product Details](#product-details)
 - [OTP Authentication](#otp-authentication)
 - [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
@@ -49,13 +50,24 @@ The app brings together product browsing, search, customer accounts, and shoppin
 The main features include:
 
 - **Sign-up and login:** Use a one-time password (OTP)
-- **Product catalog (implemented):** Browse, filter, and sort products.
+- **Product catalog:** Browse, filter, and sort products.
   - **Filters:** Price, discount, stock availability, size, and brand; category-specific options can also include color, fit, material, and more.
   - **Sorting:** Newest, most viewed, best-selling, highest price, and lowest price.
-- **Product search and details:** Search for products, view product information, and explore related products
+- **Product search and details:** Search for products and open a complete product detail page.
+- **Product options:** Choose a product's color and size on its detail page.
+- **Product comments:** Read comments on the product page and submit a comment.
+- **Related products:** Discover related items directly from a product's detail page.
 - **Shopping cart**
 - **User account:** User panel and address registration
-- **Reviews:** Read and submit product reviews
+
+## Product Details
+
+The product detail page brings the key shopping and discovery features together:
+
+- Select product color and size.
+- Read comments submitted for the product.
+- Submit a comment for a product.
+- Browse related products.
 
 ## OTP Authentication
 
@@ -70,13 +82,24 @@ This lets users sign up and log in using their phone number and a one-time code.
 
 ## Screenshots
 
-### Hero section
+### Login
 
-![FitLand hero section](./docs/screenshots/hero-section.png)
+![Login](./docs/screenshots/login.png)
 
-### Product slider
 
-![FitLand product slider](./docs/screenshots/slider.png)
+### Filter Products
+
+![Products](./docs/screenshots/filter.png)
+
+
+### Search Products
+
+![Products](./docs/screenshots/search.png)
+
+
+### Product Details
+
+![Products](./docs/screenshots/details.png)
 
 ## Tech Stack
 
