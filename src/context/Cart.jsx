@@ -7,7 +7,11 @@ import {
 } from "react";
 
 import { cartReducer } from "@/features/cart/reducers";
-import { getGuestCart, setGuestCart } from "@/features/cart/utils";
+import {
+  getGuestCart,
+  isSameCartItem,
+  setGuestCart,
+} from "@/features/cart/utils";
 import { AuthContext } from "./Auth";
 
 const CartContext = createContext(null);
@@ -46,7 +50,14 @@ function CartProvider({ children }) {
     }
   };
 
-  const itemCount = cart.reducer((acc, cur) => acc + cur.quantity, 0);
+  const getActiveCartItem = (product, variant) => {
+    const activeItem = cart.find((item) =>
+      isSameCartItem(product, item, variant),
+    );
+    return activeItem;
+  };
+
+  const itemCount = cart.reduce((acc, cur) => acc + cur.quantity, 0);
 
   const totalPrice = cart.reduce(
     (acc, cur) => acc + cur.quantity * cur.price,
@@ -78,6 +89,7 @@ function CartProvider({ children }) {
     increaseCartItem,
     decreaseCartItem,
     removeCartItem,
+    getActiveCartItem,
   };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

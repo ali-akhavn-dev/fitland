@@ -33,7 +33,6 @@ const getProductVariant = (product, selectedVariant) => {
 
 const createCartItem = (product, selectedVariant) => {
   const productVariant = getProductVariant(product, selectedVariant);
-  console.log(productVariant);
 
   return {
     productId: product._id,
