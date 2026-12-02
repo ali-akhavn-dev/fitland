@@ -8,6 +8,7 @@ import LoginForm from "./features/auth/components/LoginForm";
 import RegisterForm from "./features/auth/components/RegisterForm";
 import ProductsPage from "./pages/Public/Products/ProductsPage";
 import ProductDetailsPage from "./pages/Public/Products/ProductDetailsPage";
+import CartPage from "./pages/Public/Cart/CartPage";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
         element: <ProductsPage />,
       },
       { path: "product/:productSlug", element: <ProductDetailsPage /> },
+      { path: "cart", element: <CartPage /> },
       { path: "*", element: <NotFound /> },
     ],
   },
