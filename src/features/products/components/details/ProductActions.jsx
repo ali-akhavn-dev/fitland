@@ -16,7 +16,6 @@ function ProductActions({ product, variant }) {
     decreaseCartItem,
     removeCartItem,
     getActiveCartItem,
-    isLoading,
   } = useContext(CartContext);
 
   const cartItem = getActiveCartItem(product, variant);
@@ -29,11 +28,11 @@ function ProductActions({ product, variant }) {
     if (cartItem.quantity >= cartItem.stock) {
       return toast.error("تعداد درخواستی از موجودی بیشتر است.");
     }
-    increaseCartItem(product, variant);
+    increaseCartItem(product, variant, cartItem.quantity + 1);
   };
 
   const handleDecreaseCartItem = () => {
-    decreaseCartItem(product, variant);
+    decreaseCartItem(product, variant, cartItem.quantity - 1);
   };
 
   const handleRemoveCartItem = () => {
@@ -91,7 +90,6 @@ function ProductActions({ product, variant }) {
           <Button
             onClick={handleAddToCart}
             text="افزودن به سبد خرید"
-            pending={isLoading}
             className="lg:max-w-85 col-span-full lg:grow h-10 lg:h-14 gap-2 bg-primary font-IRANSansX-Regular lg:font-IRANSansX-Medium text-sm lg:text-base text-white"
           >
             <AddCard size={24} />

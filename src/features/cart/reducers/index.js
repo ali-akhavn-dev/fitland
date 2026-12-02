@@ -1,6 +1,7 @@
 import {
   calcPrices,
   createCartItem,
+  getNormalizeServerItem,
   isSameCartItem,
   setGuestCart,
 } from "../utils";
@@ -47,6 +48,13 @@ export const cartReducer = (prevCart, action) => {
 
       setGuestCart(newGuestCart);
       return newGuestCart;
+    }
+
+    case "SET_CART": {
+      let cart = action.payload.map((cartItem) =>
+        getNormalizeServerItem(cartItem),
+      );
+      return [...cart];
     }
 
     default: {

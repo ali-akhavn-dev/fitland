@@ -17,8 +17,7 @@ const clearGuestCart = () => {
 const isSameCartItem = (product, item, selectedVariant) => {
   return (
     item.productId === product?._id &&
-    Boolean(item.variant.color?.slug) ===
-      Boolean(selectedVariant.color?.slug) &&
+    item.variant.color?.slug === selectedVariant.color?.slug &&
     item.variant.size === selectedVariant.size
   );
 };
@@ -58,6 +57,22 @@ const calcPrices = (newQuantity, product) => {
   };
 };
 
+const getNormalizeServerItem = (cartItem) => {
+  return {
+    productId: cartItem.product._id,
+    variant: cartItem.variant,
+    quantity: cartItem.quantity,
+    name: cartItem.product.name,
+    slug: cartItem.product.slug,
+    image: cartItem.product.image,
+    price: cartItem.snapshot.price,
+    discount: cartItem.snapshot.discount,
+    finalPrice: cartItem.snapshot.finalPrice,
+    stock: cartItem.snapshot.stock,
+    sku: cartItem.snapshot.slug ?? null,
+  };
+};
+
 const createCartBody = ({ productId, quantity, variant }) => {
   let body;
   body = { productId };
@@ -85,4 +100,5 @@ export {
   createCartItem,
   createCartBody,
   calcPrices,
+  getNormalizeServerItem,
 };
