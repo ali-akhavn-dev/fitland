@@ -4,6 +4,8 @@ import Topbar from "@/components/ui/Topbar";
 import Footer from "@/components/common/Footer/Footer";
 import Header from "@/components/common/Header/Header";
 import { AuthProvider } from "@/context/Auth";
+import { CartProvider } from "@/context/Cart";
+
 
 function AppLayout() {
   const matches = useMatches();
@@ -12,21 +14,23 @@ function AppLayout() {
   return (
     <>
       <AuthProvider>
-        <ScrollRestoration />
-        {hasTopbar && (
-          <Topbar>
-            <p>با عضویت در فیت لند اولین ارسال را مهمون ما باش :)</p>
-          </Topbar>
-        )}
-        <div className="flex flex-col h-screen justify-between">
-          <Header />
+        <CartProvider>
+          <ScrollRestoration />
+          {hasTopbar && (
+            <Topbar>
+              <p>با عضویت در فیت لند اولین ارسال را مهمون ما باش :)</p>
+            </Topbar>
+          )}
+          <div className="flex flex-col h-screen justify-between">
+            <Header />
 
-          <main>
-            <Outlet />
-          </main>
+            <main>
+              <Outlet />
+            </main>
 
-          <Footer />
-        </div>
+            <Footer />
+          </div>
+        </CartProvider>
       </AuthProvider>
     </>
   );
