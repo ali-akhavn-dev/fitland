@@ -13,7 +13,7 @@ import CartItemHeader from "./CartItemHeader";
 
 function CartItem({ item, onIncrease, onDecrease, onRemove }) {
   const { product } = useProduct(item.slug);
-  console.log(item);
+  // console.log(item);
 
   const handleIncreaseCartItem = () => {
     if (item.quantity >= item.stock) {

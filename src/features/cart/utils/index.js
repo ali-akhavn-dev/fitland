@@ -69,7 +69,7 @@ const getNormalizeServerItem = (cartItem) => {
     discount: cartItem.snapshot.discount,
     finalPrice: cartItem.snapshot.finalPrice,
     stock: cartItem.snapshot.stock,
-    sku: cartItem.snapshot.slug ?? null,
+    sku: cartItem.snapshot.sku ?? null,
   };
 };
 
