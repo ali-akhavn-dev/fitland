@@ -15,11 +15,11 @@ function Modal({
   return (
     <div
       onClick={() => overlayClose && onClose()}
-      className="flex-ic items-end lg:flex-center fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]"
+      className={`flex-ic flex-center fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] ${className}`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`modal w-full max-w-92.5 bg-white lg:rounded-small p-4 max-h-[90vh] overflow-auto ${className}`}
+        className="modal w-full max-w-92.5 mx-2.5 bg-white rounded-small p-4 max-h-[90vh] overflow-auto"
       >
         <div className="header flex-between border-b border-cbcbcb pb-2 bg-white">
           <p className="font-IRANSansX-Medium">{title}</p>

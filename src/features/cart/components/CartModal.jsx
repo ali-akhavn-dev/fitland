@@ -16,9 +16,9 @@ function CartModal({ onClose, isOpen, cartItem }) {
     >
       <div className="flex gap-2">
         <Link>
-          <div className="w-20.5 h-20 rounded-small overflow-hidden">
+          <div className="w-20.5 h-20 rounded-small overflow-hidden bg-cbcbcb">
             <img
-              className="size-full object-cover"
+              className="size-full object-contain"
               src={`${BASE_URL_IMAGE}${cartItem?.image}`}
               alt={cartItem?.slug}
             />
@@ -53,4 +53,4 @@ function CartModal({ onClose, isOpen, cartItem }) {
   );
 }
 
-export default CartModal
+export default CartModal;
