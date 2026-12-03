@@ -27,6 +27,7 @@ const CartContext = createContext(null);
 
 function CartProvider({ children }) {
   const [cart, dispatch] = useReducer(cartReducer, null, getGuestCart);
+  const [syncLoading, setSyncLoading] = useState(null);
   const [isLoading, setIsLoading] = useState(null);
 
   const { user, isLoading: authLoading } = useContext(AuthContext);
@@ -114,12 +115,15 @@ function CartProvider({ children }) {
   };
 
   const fetchServerCart = async () => {
+    setIsLoading(true);
     try {
       const { data } = await getServerCart();
       dispatch({ type: "SET_CART", payload: data.cart.items });
     } catch (error) {
       dispatch({ type: "SET_CART", payload: [] });
       toast.error(error.data.message || "خطا در دریافت سبد خرید");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -161,7 +165,7 @@ function CartProvider({ children }) {
     if (authLoading) return;
 
     const syncShoppingCart = async () => {
-      setIsLoading(true);
+      setSyncLoading(true);
       if (user) {
         await mergeGuestCart();
         await fetchServerCart();
@@ -169,7 +173,7 @@ function CartProvider({ children }) {
         const guestCart = getGuestCart();
         setGuestCart(guestCart);
       }
-      setIsLoading(false);
+      setSyncLoading(false);
     };
 
     syncShoppingCart();
@@ -177,6 +181,7 @@ function CartProvider({ children }) {
 
   const value = {
     cart,
+    syncLoading,
     isLoading,
     itemCount,
     totalPrice,

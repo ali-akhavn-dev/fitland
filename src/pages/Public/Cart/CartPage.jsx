@@ -10,6 +10,7 @@ function CartPage() {
   const {
     cart,
     isLoading,
+    syncLoading,
     totalPrice,
     discounts,
     increaseCartItem,
@@ -19,12 +20,12 @@ function CartPage() {
 
   return (
     <div className="container">
-      {!isLoading && cart.length === 0 && <EmptyCart />}
+      {isLoading === false && cart.length === 0 && <EmptyCart />}
 
       <section className="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-6 mt-8 mb-12 lg:mb-[130px]">
         <StepProgressbar className="lg:hidden" />
 
-        {!isLoading && cart.length > 0 && (
+        {!syncLoading && cart.length > 0 && (
           <>
             <div className="xl:w-[807px] space-y-5 lg:space-y-6">
               {cart.map((item) => (
