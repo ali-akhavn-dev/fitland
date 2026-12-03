@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 
 import { toast } from "sonner";
 
@@ -8,8 +8,15 @@ import NavButton from "@/components/ui/Button/NavButton";
 import AddCard from "@/components/ui/Icon/AddCard";
 import Button from "@/components/ui/Button/Button";
 import { CartContext } from "@/context/Cart";
+import CartModal from "@/features/cart/components/CartModal";
 
 function ProductActions({ product, variant }) {
+  const [isOpenModal, setIsOpenModal] = useState(false);
+
+  const closeModal = () => setIsOpenModal(false);
+
+  const openModal = () => setIsOpenModal(true);
+
   const {
     addToCart,
     increaseCartItem,
@@ -21,6 +28,7 @@ function ProductActions({ product, variant }) {
   const cartItem = getActiveCartItem(product, variant);
 
   const handleAddToCart = () => {
+    openModal();
     addToCart(product, variant);
   };
 
@@ -96,6 +104,12 @@ function ProductActions({ product, variant }) {
           </Button>
         )}
       </div>
+
+      <CartModal
+        onClose={closeModal}
+        isOpen={isOpenModal}
+        cartItem={cartItem}
+      />
     </>
   );
 }
