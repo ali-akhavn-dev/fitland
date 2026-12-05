@@ -34,6 +34,7 @@ const createCartItem = (product, selectedVariant) => {
   const productVariant = getProductVariant(product, selectedVariant);
 
   return {
+    id: crypto.randomUUID(),
     productId: product._id,
     quantity: 1,
     variant: selectedVariant,
@@ -59,6 +60,7 @@ const calcPrices = (newQuantity, product) => {
 
 const getNormalizeServerItem = (cartItem) => {
   return {
+    id: cartItem._id,
     productId: cartItem.product._id,
     variant: cartItem.variant,
     quantity: cartItem.quantity,

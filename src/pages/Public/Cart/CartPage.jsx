@@ -30,7 +30,7 @@ function CartPage() {
             <div className="xl:w-[807px] space-y-5 lg:space-y-6">
               {cart.map((item) => (
                 <CartItem
-                  key={`${item.productId}${item.sku ? `-${item.sku}` : ""}`}
+                  key={item.id}
                   item={item}
                   onIncrease={increaseCartItem}
                   onDecrease={decreaseCartItem}
