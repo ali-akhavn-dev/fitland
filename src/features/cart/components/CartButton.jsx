@@ -1,11 +1,14 @@
+import { useContext } from "react";
+
 import { Link } from "react-router";
 
 import { Bag2 } from "iconsax-reactjs";
 
 import Polygon from "@/components/ui/Icon/Polygon";
+import { CartContext } from "@/context/Cart";
 
 function CartButton() {
-  const itemCount = 0;
+  const { cart, syncLoading, totalPrice, discounts } = useContext(CartContext);
 
   return (
     <div className="relative">
@@ -13,9 +16,9 @@ function CartButton() {
         to="/cart"
         className="relative flex-center size-6.5 lg:size-12 rounded-xl lg:bg-primary"
       >
-        {itemCount > 0 && (
+        {cart.itemsCount > 0 && (
           <span className="absolute -left-1 -top-0.75 size-4.5 rounded-full hidden lg:flex-center bg-secondary font-IRANSansX-Bold lg:text-xs text-white">
-            {itemCount}
+            {cart.itemsCount}
           </span>
         )}
         <Bag2 className=" lg:text-white" />
