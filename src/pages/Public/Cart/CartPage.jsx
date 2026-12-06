@@ -9,26 +9,26 @@ import CartSidebar from "@/features/cart/components/CartSidebar";
 function CartPage() {
   const {
     cart,
-    isLoading,
     syncLoading,
-    totalPrice,
     discounts,
     increaseCartItem,
     decreaseCartItem,
     removeCartItem,
   } = useContext(CartContext);
 
+  console.log(cart)
+
   return (
     <div className="container">
-      {isLoading === false && cart.length === 0 && <EmptyCart />}
+      {syncLoading === false && cart.items.length === 0 && <EmptyCart />}
 
       <section className="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-6 mt-8 mb-12 lg:mb-[130px]">
         <StepProgressbar className="lg:hidden" />
 
-        {!syncLoading && cart.length > 0 && (
+        {!syncLoading && cart.items.length > 0 && (
           <>
             <div className="xl:w-[807px] space-y-5 lg:space-y-6">
-              {cart.map((item) => (
+              {cart.items.map((item) => (
                 <CartItem
                   key={item.id}
                   item={item}
@@ -38,7 +38,7 @@ function CartPage() {
                 />
               ))}
             </div>
-            <CartSidebar totalPrice={totalPrice} discounts={discounts} />
+            <CartSidebar totalPrice={cart.totalPrice} discounts={discounts} />
           </>
         )}
       </section>

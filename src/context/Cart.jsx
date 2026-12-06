@@ -6,6 +6,8 @@ import {
   useState,
 } from "react";
 
+import { toast } from "sonner";
+
 import { cartReducer } from "@/features/cart/reducers";
 import {
   clearGuestCart,
@@ -21,14 +23,14 @@ import {
   removeServerCartItem,
   updateServerCartItem,
 } from "@/features/cart/services/cart.service";
-import { toast } from "sonner";
+
 
 const CartContext = createContext(null);
 
 function CartProvider({ children }) {
   const [cart, dispatch] = useReducer(cartReducer, null, getGuestCart);
   const [syncLoading, setSyncLoading] = useState(null);
-  const [isLoading, setIsLoading] = useState(null);
+
 
   const { user, isLoading: authLoading } = useContext(AuthContext);
 
@@ -42,7 +44,7 @@ function CartProvider({ children }) {
 
       try {
         const { data } = await addToServerCart(body);
-        dispatch({ type: "SET_CART", payload: data.cart.items });
+        dispatch({ type: "SET_CART", payload: data.cart });
       } catch (error) {
         toast.error(error.data.message || "خطا در افزودن به سبد");
       }
@@ -61,7 +63,7 @@ function CartProvider({ children }) {
 
       try {
         const { data } = await updateServerCartItem(body);
-        dispatch({ type: "SET_CART", payload: data.cart.items });
+        dispatch({ type: "SET_CART", payload: data.cart });
       } catch (error) {
         toast.error(error.data.message || "خطا در افزایش  تعداد محصول");
       }
@@ -80,7 +82,7 @@ function CartProvider({ children }) {
 
       try {
         const { data } = await updateServerCartItem(body);
-        dispatch({ type: "SET_CART", payload: data.cart.items });
+        dispatch({ type: "SET_CART", payload: data.cart });
       } catch (error) {
         toast.error(error.data.message || "خطا در کاهش تعداد محصول");
       }
@@ -98,7 +100,7 @@ function CartProvider({ children }) {
 
       try {
         const { data } = await removeServerCartItem(body);
-        dispatch({ type: "SET_CART", payload: data.cart.items });
+        dispatch({ type: "SET_CART", payload: data.cart });
       } catch (error) {
         toast.error(error.data.message || "خطا در حذف محصول از سبد");
       }
@@ -108,32 +110,29 @@ function CartProvider({ children }) {
   };
 
   const getActiveCartItem = (product, variant) => {
-    const activeItem = cart.find((item) =>
+    const activeItem = cart.items.find((item) =>
       isSameCartItem(product, item, variant),
     );
     return activeItem;
   };
 
   const fetchServerCart = async () => {
-    setIsLoading(true);
     try {
       const { data } = await getServerCart();
-      dispatch({ type: "SET_CART", payload: data.cart.items });
+      dispatch({ type: "SET_CART", payload: data.cart });
     } catch (error) {
       dispatch({ type: "SET_CART", payload: [] });
       toast.error(error.data.message || "خطا در دریافت سبد خرید");
-    } finally {
-      setIsLoading(false);
     }
   };
 
   const mergeGuestCart = async () => {
     const guestCart = getGuestCart();
-    if (!guestCart.length) return;
+    if (!guestCart.items.length) return;
 
     let failedCount = 0;
 
-    for (let cartItem of cart) {
+    for (let cartItem of cart.items) {
       const body = createCartBody(cartItem);
 
       try {
@@ -149,14 +148,7 @@ function CartProvider({ children }) {
     }
   };
 
-  const itemCount = cart.reduce((acc, cur) => acc + cur.quantity, 0);
-
-  const totalPrice = cart.reduce(
-    (acc, cur) => acc + cur.quantity * cur.price,
-    0,
-  );
-
-  const discounts = cart.reduce(
+  const discounts = cart.items.reduce(
     (acc, cur) => acc + cur.quantity * (cur.price - cur.finalPrice),
     0,
   );
@@ -182,9 +174,6 @@ function CartProvider({ children }) {
   const value = {
     cart,
     syncLoading,
-    isLoading,
-    itemCount,
-    totalPrice,
     discounts,
     addToCart,
     increaseCartItem,

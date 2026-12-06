@@ -1,8 +1,14 @@
 import { CART_KEY } from "../constants";
 
+const inititaCart = {
+  items: [],
+  itemsCount: 0,
+  totalPrice: 0,
+};
+
 const getGuestCart = () => {
-  const initialCart = localStorage.getItem(CART_KEY);
-  return initialCart ? JSON.parse(initialCart) : [];
+  const localCart = localStorage.getItem(CART_KEY);
+  return localCart ? JSON.parse(localCart) : inititaCart;
 };
 
 const setGuestCart = (cart) => {
@@ -58,6 +64,10 @@ const calcItemPrices = (newQuantity, product) => {
   };
 };
 
+const calcTotalPrice = (items) => {
+  return items.reduce((acc, cur) => acc + cur.price, 0);
+};
+
 const getNormalizeServerItem = (cartItem) => {
   const updatedPrices = calcItemPrices(cartItem.quantity, cartItem.product);
   return {
@@ -102,5 +112,6 @@ export {
   createCartItem,
   createCartBody,
   calcItemPrices,
+  calcTotalPrice,
   getNormalizeServerItem,
 };
