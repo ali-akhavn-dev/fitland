@@ -95,6 +95,40 @@ export const cartReducer = (prevCart, action) => {
         items: newItems,
         itemsCount,
         totalPrice: calcTotalPrice(newItems),
+        loadingItems: prevCart?.loadingItems ?? [],
+      };
+    }
+
+
+    case "UPDATE_ITEM_START": {
+      const itemId = action.payload;
+      return { ...prevCart, loadingItems: [...prevCart.loadingItems, itemId] };
+    }
+
+    case "UPDATE_ITEM_SUCCESS": {
+      let newItems = action.payload.items.map((cartItem) =>
+        getNormalizeServerItem(cartItem),
+      );
+      const itemsCount = newItems.reduce((acc, cur) => {
+        return acc + cur.quantity;
+      }, 0);
+
+      return {
+        items: newItems,
+        itemsCount,
+        totalPrice: calcTotalPrice(newItems),
+        loadingItems: prevCart.loadingItems.filter(
+          (id) => id !== action.payload.itemId,
+        ),
+      };
+    }
+
+    case "UPDATE_ITEM_ERROR": {
+      return {
+        ...prevCart,
+        loadingItems: prevCart.loadingItems.filter(
+          (id) => id !== action.payload,
+        ),
       };
     }
 

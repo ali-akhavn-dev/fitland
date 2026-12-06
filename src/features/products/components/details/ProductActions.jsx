@@ -9,6 +9,7 @@ import AddCard from "@/components/ui/Icon/AddCard";
 import Button from "@/components/ui/Button/Button";
 import { CartContext } from "@/context/Cart";
 import CartModal from "@/features/cart/components/CartModal";
+import DotsFade from "@/components/ui/Icon/DotsFade";
 
 function ProductActions({ product, variant }) {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -18,6 +19,7 @@ function ProductActions({ product, variant }) {
   const openModal = () => setIsOpenModal(true);
 
   const {
+    cart,
     addToCart,
     increaseCartItem,
     decreaseCartItem,
@@ -29,22 +31,22 @@ function ProductActions({ product, variant }) {
 
   const handleAddToCart = () => {
     openModal();
-    addToCart(product, variant);
+    addToCart(product, variant, cartItem?.id);
   };
 
   const handleIncreaseCartItem = () => {
     if (cartItem.quantity >= cartItem.stock) {
       return toast.error("تعداد درخواستی از موجودی بیشتر است.");
     }
-    increaseCartItem(product, variant, cartItem.quantity + 1);
+    increaseCartItem(product, variant, cartItem.quantity + 1, cartItem.id);
   };
 
   const handleDecreaseCartItem = () => {
-    decreaseCartItem(product, variant, cartItem.quantity - 1);
+    decreaseCartItem(product, variant, cartItem.quantity - 1, cartItem.id);
   };
 
   const handleRemoveCartItem = () => {
-    removeCartItem(product, variant);
+    removeCartItem(product, variant, cartItem.id);
   };
 
   return (
@@ -58,8 +60,12 @@ function ProductActions({ product, variant }) {
                 <Add className="size-5 lg:size-6" />
               </button>
 
-              <span className="font-IRANSansX-Medium">
-                {cartItem?.quantity}
+              <span className="w-5 flex-center font-IRANSansX-Medium">
+                {cart.loadingItems.includes(cartItem.id) ? (
+                  <DotsFade size={20} />
+                ) : (
+                  cartItem?.quantity
+                )}
               </span>
 
               {cartItem.quantity === 1 && (
@@ -98,6 +104,7 @@ function ProductActions({ product, variant }) {
           <Button
             onClick={handleAddToCart}
             text="افزودن به سبد خرید"
+            pending={cart.loadingItems.includes(cartItem?.id)}
             className="lg:max-w-85 col-span-full lg:grow h-10 lg:h-14 gap-2 bg-primary font-IRANSansX-Regular lg:font-IRANSansX-Medium text-sm lg:text-base text-white"
           >
             <AddCard size={24} />

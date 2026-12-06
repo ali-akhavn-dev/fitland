@@ -11,23 +11,23 @@ import CartItemCounter from "./CartItemCounter";
 import CartItemVariant from "./CartItemVariant";
 import CartItemHeader from "./CartItemHeader";
 
-function CartItem({ item, onIncrease, onDecrease, onRemove }) {
+function CartItem({ cart, item, onIncrease, onDecrease, onRemove }) {
   const { product } = useProduct(item.slug);
   // console.log(item);
 
-  const handleIncreaseCartItem = () => {
+  const handleIncreaseCartItem = (itemId) => {
     if (item.quantity >= item.stock) {
       return toast.error("تعداد درخواستی از موجودی بیشتر است.");
     }
-    onIncrease(product, item.variant, item.quantity + 1);
+    onIncrease(product, item.variant, item.quantity + 1, itemId);
   };
 
-  const handleDecreaseCartItem = () => {
-    onDecrease(product, item.variant, item.quantity - 1);
+  const handleDecreaseCartItem = (itemId) => {
+    onDecrease(product, item.variant, item.quantity - 1, itemId);
   };
 
-  const handleRemoveCartItem = () => {
-    onRemove(product, item.variant);
+  const handleRemoveCartItem = (itemId) => {
+    onRemove(product, item.variant, itemId);
   };
 
   return (
@@ -90,6 +90,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
           <CartItemVariant item={item} />
 
           <CartItemCounter
+            cart={cart}
             item={item}
             onIncrease={handleIncreaseCartItem}
             onDecrease={handleDecreaseCartItem}

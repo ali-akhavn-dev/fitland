@@ -4,6 +4,7 @@ const inititaCart = {
   items: [],
   itemsCount: 0,
   totalPrice: 0,
+  loadingItems: [],
 };
 
 const getGuestCart = () => {

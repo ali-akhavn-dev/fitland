@@ -24,17 +24,15 @@ import {
   updateServerCartItem,
 } from "@/features/cart/services/cart.service";
 
-
 const CartContext = createContext(null);
 
 function CartProvider({ children }) {
   const [cart, dispatch] = useReducer(cartReducer, null, getGuestCart);
   const [syncLoading, setSyncLoading] = useState(null);
 
-
   const { user, isLoading: authLoading } = useContext(AuthContext);
 
-  const addToCart = async (product, variant) => {
+  const addToCart = async (product, variant, itemId) => {
     if (user) {
       const body = createCartBody({
         productId: product._id,
@@ -42,10 +40,15 @@ function CartProvider({ children }) {
         variant,
       });
 
+      dispatch({ type: "UPDATE_ITEM_START", payload: itemId });
       try {
         const { data } = await addToServerCart(body);
-        dispatch({ type: "SET_CART", payload: data.cart });
+        dispatch({
+          type: "UPDATE_ITEM_SUCCESS",
+          payload: { items: data.cart.items, itemId },
+        });
       } catch (error) {
+        dispatch({ type: "UPDATE_ITEM_ERROR", payload: itemId });
         toast.error(error.data.message || "خطا در افزودن به سبد");
       }
     } else {
@@ -53,7 +56,7 @@ function CartProvider({ children }) {
     }
   };
 
-  const increaseCartItem = async (product, variant, quantity) => {
+  const increaseCartItem = async (product, variant, quantity, itemId) => {
     if (user) {
       const body = createCartBody({
         productId: product._id,
@@ -61,10 +64,15 @@ function CartProvider({ children }) {
         variant,
       });
 
+      dispatch({ type: "UPDATE_ITEM_START", payload: itemId });
       try {
         const { data } = await updateServerCartItem(body);
-        dispatch({ type: "SET_CART", payload: data.cart });
+        dispatch({
+          type: "UPDATE_ITEM_SUCCESS",
+          payload: { items: data.cart.items, itemId },
+        });
       } catch (error) {
+        dispatch({ type: "UPDATE_ITEM_ERROR", payload: itemId });
         toast.error(error.data.message || "خطا در افزایش  تعداد محصول");
       }
     } else {
@@ -72,7 +80,7 @@ function CartProvider({ children }) {
     }
   };
 
-  const decreaseCartItem = async (product, variant, quantity) => {
+  const decreaseCartItem = async (product, variant, quantity, itemId) => {
     if (user) {
       const body = createCartBody({
         productId: product._id,
@@ -80,10 +88,15 @@ function CartProvider({ children }) {
         variant,
       });
 
+      dispatch({ type: "UPDATE_ITEM_START", payload: itemId });
       try {
         const { data } = await updateServerCartItem(body);
-        dispatch({ type: "SET_CART", payload: data.cart });
+        dispatch({
+          type: "UPDATE_ITEM_SUCCESS",
+          payload: { items: data.cart.items, itemId },
+        });
       } catch (error) {
+        dispatch({ type: "UPDATE_ITEM_ERROR", payload: itemId });
         toast.error(error.data.message || "خطا در کاهش تعداد محصول");
       }
     } else {
@@ -91,17 +104,22 @@ function CartProvider({ children }) {
     }
   };
 
-  const removeCartItem = async (product, variant) => {
+  const removeCartItem = async (product, variant, itemId) => {
     if (user) {
       const body = createCartBody({
         productId: product._id,
         variant,
       });
 
+      dispatch({ type: "UPDATE_ITEM_START", payload: itemId });
       try {
         const { data } = await removeServerCartItem(body);
-        dispatch({ type: "SET_CART", payload: data.cart });
+        dispatch({
+          type: "UPDATE_ITEM_SUCCESS",
+          payload: { items: data.cart.items, itemId },
+        });
       } catch (error) {
+        dispatch({ type: "UPDATE_ITEM_ERROR", payload: itemId });
         toast.error(error.data.message || "خطا در حذف محصول از سبد");
       }
     } else {

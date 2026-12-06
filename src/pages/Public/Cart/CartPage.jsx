@@ -31,6 +31,7 @@ function CartPage() {
               {cart.items.map((item) => (
                 <CartItem
                   key={item.id}
+                  cart={cart}
                   item={item}
                   onIncrease={increaseCartItem}
                   onDecrease={decreaseCartItem}

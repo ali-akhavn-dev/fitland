@@ -3,7 +3,6 @@ import Spinner from "../Icon/Spinner";
 function Button({
   children,
   className = "",
-  textClassName = "",
   onClick,
   text,
   type = "button",
@@ -18,10 +17,14 @@ function Button({
       onClick={onClick}
       className={`btn w-full gap-2 rounded-small font-IRANSansX-Medium bg-primary active:scale-99 transition-all ${className}`}
     >
-      {children}
-      <span className={textClassName}>
-        {pending ? <Spinner size={24} /> : text}
-      </span>
+      {pending ? (
+        <Spinner size={24} />
+      ) : (
+        <>
+          {children}
+          <span>{text}</span>
+        </>
+      )}
     </button>
   );
 }
