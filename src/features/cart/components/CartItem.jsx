@@ -13,21 +13,22 @@ import CartItemHeader from "./CartItemHeader";
 
 function CartItem({ cart, item, onIncrease, onDecrease, onRemove }) {
   const { product } = useProduct(item.slug);
-  // console.log(item);
+  
+  const cartProduct = { product, variant: item.variant };
 
   const handleIncreaseCartItem = (itemId) => {
     if (item.quantity >= item.stock) {
       return toast.error("تعداد درخواستی از موجودی بیشتر است.");
     }
-    onIncrease(product, item.variant, item.quantity + 1, itemId);
+    onIncrease(cartProduct, item.quantity + 1, itemId);
   };
 
   const handleDecreaseCartItem = (itemId) => {
-    onDecrease(product, item.variant, item.quantity - 1, itemId);
+    onDecrease(cartProduct, item.quantity - 1, itemId);
   };
 
   const handleRemoveCartItem = (itemId) => {
-    onRemove(product, item.variant, itemId);
+    onRemove(cartProduct, itemId);
   };
 
   return (

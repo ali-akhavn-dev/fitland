@@ -16,8 +16,6 @@ function CartPage() {
     removeCartItem,
   } = useContext(CartContext);
 
-  console.log(cart)
-
   return (
     <div className="container">
       {syncLoading === false && cart.items.length === 0 && <EmptyCart />}

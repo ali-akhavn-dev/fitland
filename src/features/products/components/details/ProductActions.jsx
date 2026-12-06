@@ -15,7 +15,6 @@ function ProductActions({ product, variant }) {
   const [isOpenModal, setIsOpenModal] = useState(false);
 
   const closeModal = () => setIsOpenModal(false);
-
   const openModal = () => setIsOpenModal(true);
 
   const {
@@ -28,25 +27,26 @@ function ProductActions({ product, variant }) {
   } = useContext(CartContext);
 
   const cartItem = getActiveCartItem(product, variant);
+  const cartProduct = { product, variant };
 
   const handleAddToCart = () => {
     openModal();
-    addToCart(product, variant, cartItem?.id);
+    addToCart(cartProduct, cartItem?.id);
   };
 
   const handleIncreaseCartItem = () => {
     if (cartItem.quantity >= cartItem.stock) {
       return toast.error("تعداد درخواستی از موجودی بیشتر است.");
     }
-    increaseCartItem(product, variant, cartItem.quantity + 1, cartItem.id);
+    increaseCartItem(cartProduct, cartItem.quantity + 1, cartItem.id);
   };
 
   const handleDecreaseCartItem = () => {
-    decreaseCartItem(product, variant, cartItem.quantity - 1, cartItem.id);
+    decreaseCartItem(cartProduct, cartItem.quantity - 1, cartItem.id);
   };
 
   const handleRemoveCartItem = () => {
-    removeCartItem(product, variant, cartItem.id);
+    removeCartItem(cartProduct, cartItem.id);
   };
 
   return (
