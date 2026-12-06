@@ -22,7 +22,7 @@ function Navmenu({ onToggle, isOpen }) {
   return (
     <div className="lg:hidden text-neutral-black">
       <div
-        className={`w-[256px] fixed top-0 bottom-0 right-0 z-50 ${isOpen ? "" : "translate-x-full"} transition-all bg-white py-3 px-4`}
+        className={`custom-wrapper w-[256px] fixed top-0 bottom-0 right-0 z-50 overflow-auto ${isOpen ? "" : "translate-x-full"} transition-all bg-white py-3 px-4`}
       >
         <header className="flex flex-col gap-10 border-b border-cbcbcb pb-7">
           <div className="w-full flex-between">

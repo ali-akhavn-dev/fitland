@@ -79,6 +79,16 @@
     @apply rounded-full bg-ededed border border-f9f9f9;
   }
 
+  .custom-wrapper::-webkit-scrollbar {
+    @apply w-2;
+  }
+  .custom-wrapper::-webkit-scrollbar-track {
+    @apply bg-f9f9f9 rounded-full;
+  }
+  .custom-wrapper::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-adadad border border-f9f9f9;
+  }
+
   .search-results::-webkit-scrollbar {
     @apply w-2;
   }
