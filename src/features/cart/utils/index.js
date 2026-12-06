@@ -49,7 +49,7 @@ const createCartItem = (product, selectedVariant) => {
   };
 };
 
-const calcPrices = (newQuantity, product) => {
+const calcItemPrices = (newQuantity, product) => {
   const discountedPrice = product.price * (1 - product.discount / 100);
 
   return {
@@ -59,6 +59,7 @@ const calcPrices = (newQuantity, product) => {
 };
 
 const getNormalizeServerItem = (cartItem) => {
+  const updatedPrices = calcItemPrices(cartItem.quantity, cartItem.product);
   return {
     id: cartItem._id,
     productId: cartItem.product._id,
@@ -67,9 +68,8 @@ const getNormalizeServerItem = (cartItem) => {
     name: cartItem.product.name,
     slug: cartItem.product.slug,
     image: cartItem.product.image,
-    price: cartItem.snapshot.price,
+    ...updatedPrices,
     discount: cartItem.snapshot.discount,
-    finalPrice: cartItem.snapshot.finalPrice,
     stock: cartItem.snapshot.stock,
     sku: cartItem.snapshot.sku ?? null,
   };
@@ -101,6 +101,6 @@ export {
   isSameCartItem,
   createCartItem,
   createCartBody,
-  calcPrices,
+  calcItemPrices,
   getNormalizeServerItem,
 };

@@ -1,5 +1,5 @@
 import {
-  calcPrices,
+  calcItemPrices,
   createCartItem,
   getNormalizeServerItem,
   isSameCartItem,
@@ -28,7 +28,7 @@ export const cartReducer = (prevCart, action) => {
     case "INCREASE_ITEM": {
       let updatedPrices;
       let newGuestCart = prevCart.map((item) => {
-        updatedPrices = calcPrices(item.quantity + 1, product);
+        updatedPrices = calcItemPrices(item.quantity + 1, product);
         return isSameCartItem(product, item, variant)
           ? { ...item, ...updatedPrices, quantity: item.quantity + 1 }
           : item;
@@ -40,7 +40,7 @@ export const cartReducer = (prevCart, action) => {
     case "DECREASE_ITEM": {
       let updatedPrices;
       let newGuestCart = prevCart.map((item) => {
-        updatedPrices = calcPrices(item.quantity - 1, product);
+        updatedPrices = calcItemPrices(item.quantity - 1, product);
         return isSameCartItem(product, item, variant)
           ? { ...item, ...updatedPrices, quantity: item.quantity - 1 }
           : item;
