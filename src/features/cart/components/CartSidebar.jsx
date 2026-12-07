@@ -1,5 +1,6 @@
 import { useContext } from "react";
-import { useNavigate } from "react-router";
+
+import { useLocation, useNavigate } from "react-router";
 
 import { ArrowLeft, TickCircle } from "iconsax-reactjs";
 
@@ -11,12 +12,14 @@ import StepProgressbar from "./StepProgressbar";
 function CartSidebar({ totalPrice, discounts }) {
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
+
 
   const navigateToCheckout = () => {
     if (user) {
       navigate("/checkout/shipping");
     } else {
-      navigate("/auth");
+      navigate(`/auth?redirect=${encodeURIComponent(location.pathname)}`)
     }
   };
 
