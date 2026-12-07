@@ -19,7 +19,6 @@
 <p><strong>GitHub repository</strong></p>
 
 <p>
-  <img src="https://img.shields.io/github/issues-pr/ali-akhavn-dev/fitland?style=flat-square&logo=github&label=Pull%20Requests" alt="Open pull requests" />
   <img src="https://img.shields.io/github/commit-activity/t/ali-akhavn-dev/fitland" alt="commit activity" />
 </p>
 
@@ -32,6 +31,7 @@
 - [About FitLand](#about-fitland)
 - [Features](#features)
 - [Product Details](#product-details)
+- [Shopping Cart](#shopping-cart)
 - [OTP Authentication](#otp-authentication)
 - [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
@@ -41,24 +41,24 @@
 
 ## About FitLand
 
-FitLand is an online store for sports products. This repository contains the React frontend, while the backend is kept in a separate repository.
+FitLand is an online store for sports products. This repository contains the React frontend, while the backend is maintained in a separate repository.
 
-The app brings together product browsing, search, customer accounts, and shopping features. Its code is organized into reusable components and folders for different features, making it easier to maintain and grow the project.
+The app brings together product browsing, search, customer accounts, and shopping features. Its code is organized into reusable components and feature-focused folders, making it easier to maintain and grow the project.
 
 ## Features
 
 The main features include:
 
-- **Sign-up and login:** Use a one-time password (OTP)
+- **Sign-up and login:** Use a one-time password (OTP).
 - **Product catalog:** Browse, filter, and sort products.
   - **Filters:** Price, discount, stock availability, size, and brand; category-specific options can also include color, fit, material, and more.
   - **Sorting:** Newest, most viewed, best-selling, highest price, and lowest price.
 - **Product search and details:** Search for products and open a complete product detail page.
 - **Product options:** Choose a product's color and size on its detail page.
-- **Product comments:** Read comments on the product page and submit a comment.
+- **Product comments:** Read comments on a product and submit a comment.
 - **Related products:** Discover related items directly from a product's detail page.
-- **Shopping cart**
-- **User account:** User panel and address registration
+- **Shopping cart:** Manage cart items, selected variants, and quantities with totals kept in sync with the backend.
+
 
 ## Product Details
 
@@ -68,6 +68,14 @@ The product detail page brings the key shopping and discovery features together:
 - Read comments submitted for the product.
 - Submit a comment for a product.
 - Browse related products.
+
+## Shopping Cart
+
+The shopping cart is complete and connected to the backend's authenticated cart functionality. The backend persists each signed-in user's cart and validates changes against current product and stock information.
+
+- Add products with their selected color and size; different variants are kept as separate cart items.
+- Change item quantities or remove products from the cart.
+- View product details, item count, total price, and the cart total.
 
 ## OTP Authentication
 
@@ -86,16 +94,13 @@ This lets users sign up and log in using their phone number and a one-time code.
 
 ![Login](./docs/screenshots/login.png)
 
-
 ### Filter Products
 
 ![Products](./docs/screenshots/filter.png)
 
-
 ### Search Products
 
 ![Products](./docs/screenshots/search.png)
-
 
 ### Product Details
 
@@ -111,8 +116,7 @@ This lets users sign up and log in using their phone number and a one-time code.
   <img src="https://img.shields.io/badge/vite-gray?logo=vite" alt="Vite" />
   <img src="https://img.shields.io/badge/react%20router-gray?logo=react-router" alt="React Router" />
   <img src="https://img.shields.io/badge/tailwindCss-gray?logo=tailwindcss" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/axios-gray?logo=axios" alt="axios" />
-  
+  <img src="https://img.shields.io/badge/axios-gray?logo=axios" alt="Axios" />
 </p>
 
 ### Supporting libraries and tools
@@ -150,36 +154,38 @@ Vite prints the local development URL in the terminal after startup.
 
 ## Project Structure
 
+This repository contains the frontend. The backend API is maintained separately. The structure below highlights the main project areas and how they fit together:
+
 ```text
-.
-├── public/
-│   └── svg/                       # Public SVG assets
-├── docs/
-│   └── screenshots/               # README screenshots
+frontend/
 ├── src/
-│   ├── assets/                    # Images and fonts
-│   ├── components/
-│   │   ├── common/                # Shared header and footer
-│   │   ├── templates/             # Page compositions (Home, Cart)
-│   │   └── ui/                    # Reusable UI components
-│   ├── constants/
-│   ├── context/
-│   ├── features/
-│   │   ├── auth/                  # OTP sign-up and login
-│   │   ├── categories/            # Category features
-│   │   └── products/              # Product listing, filtering, and sorting
-│   ├── hooks/
-│   ├── layouts/
-│   ├── pages/                     # Route-level pages
-│   ├── services/                  # API/client services
-│   ├── utils/
-│   ├── App.css
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── router.jsx
-├── index.html
-├── package.json
-├── vite.config.js
+│   ├── assets/                        # Images, fonts, and other static assets
+│   ├── components/                    # Shared and reusable UI components
+│   ├── constants/                     # App-wide constants
+│   ├── context/                        # React context and shared state
+│   ├── features/                       # Feature-focused frontend modules
+│   │   ├── auth/                       # OTP sign-up and login
+│   │   ├── cart/                       # Shopping cart UI and cart behavior
+│   │   ├── categories/                 # Category browsing
+│   │   ├── comments/                   # Product comments and submission
+│   │   ├── products/                   # Product catalog and product details
+│   │   └── search/                     # Product search
+│   │
+│   ├── hooks/                          # Reusable React hooks
+│   ├── layouts/                        # Shared page layouts
+│   ├── pages/                          # Route-level pages
+│   ├── services/                       # API clients and backend communication
+│   ├── utils/                          # Shared helper functions
+│   ├── App.css                         # Global application styles
+│   ├── App.jsx                         # Root application component
+│   ├── main.jsx                        # Frontend entry point
+│   └── router.jsx                      # Route definitions
+├── .gitignore                          # Git exclusions
+├── eslint.config.js                    # ESLint configuration
+├── index.html                          # Vite HTML entry
+├── jsconfig.json                       # JavaScript project configuration
+├── package-lock.json                   # Locked dependency versions
+├── package.json                        # Scripts and dependencies
 └── README.md
 ```
 
