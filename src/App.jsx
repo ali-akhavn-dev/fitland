@@ -9,7 +9,13 @@ function App() {
     <>
       <Toaster
         position="top-right"
-        toastOptions={{ classNames: { toast: "font-IRANSansX-Medium" } }}
+        toastOptions={{
+          classNames: {
+            toast:
+              "w-full min-[360px]:w-77! sm:w-89! p-3! md:p-4! font-IRANSansX-Medium",
+            title: "text-xs lg:text-sm",
+          },
+        }}
       />
       <RouterProvider router={router} />
     </>
