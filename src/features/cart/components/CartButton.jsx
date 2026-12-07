@@ -10,8 +10,8 @@ import CartDropdown from "./CartDropdown";
 function CartButton() {
   const [showCart, setShowCart] = useState(false);
 
-  const { cart, syncLoading, totalPrice, discounts } = useContext(CartContext);
-  const totalFinalPrice = totalPrice - discounts;
+  const { cart, syncLoading, discounts } = useContext(CartContext);
+  const totalFinalPrice = cart.totalPrice - discounts;
 
   const handleShowCart = () => setShowCart(true);
   const handleHideCart = () => setShowCart(false);
