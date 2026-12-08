@@ -25,7 +25,7 @@ function CartPage() {
 
         {!syncLoading && cart.items.length > 0 && (
           <>
-            <div className="xl:w-[807px] space-y-5 lg:space-y-6">
+            <div className="xl:w-202 space-y-5 grow lg:space-y-6">
               {cart.items.map((item) => (
                 <CartItem
                   key={item.id}
