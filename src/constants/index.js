@@ -1,1 +1,1 @@
-export const BASE_URL_IMAGE = "http://localhost:5000";
+export const BASE_URL_IMAGE = import.meta.env.VITE_BASE_URL;
