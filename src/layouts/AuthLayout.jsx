@@ -15,6 +15,7 @@ import otpCover from "@/assets/images/auth/otp.jpg";
 import registerCover from "@/assets/images/auth/register.jpg";
 import Close from "@/components/ui/Icon/Close";
 import useAuth from "@/features/auth/hooks/useAuth";
+import { CLIENT_URL } from "@/constants";
 
 function AuthLayout() {
   const matches = useMatches();
@@ -48,7 +49,7 @@ function AuthLayout() {
           className={`lg:hidden text-center ${stage === "register" ? "mt-6" : "mt-27"} mb-6`}
         >
           <div className="mb-2">
-            <img src="/svg/app-logo.svg" alt="logo" />
+            <img src={`${CLIENT_URL}/svg/app-logo.svg`} alt="logo" />
           </div>
           <span className="text-xs text-868686">
             فروشگاه لوازم ورزشی فیت‌لند
@@ -78,7 +79,7 @@ function AuthLayout() {
           className="absolute w-full h-full object-cover -z-10"
         />
         <div>
-          <img src="./../public/svg/app-logo.svg" alt="logo" />
+          <img src={`${CLIENT_URL}/svg/app-logo.svg`} alt="logo" />
         </div>
         <Link
           to="/"

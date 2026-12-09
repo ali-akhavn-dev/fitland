@@ -13,6 +13,7 @@
 </p>
 
 <p>
+  <img src="https://img.shields.io/badge/Status-Under_Development-orange" alt="Status" />
   <img src="https://img.shields.io/badge/Language-Persian-009688?style=flat-square" alt="Persian language" />
 </p>
 

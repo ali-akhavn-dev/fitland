@@ -2,6 +2,8 @@ import { Link } from "react-router";
 
 import { LinkSquare } from "iconsax-reactjs";
 
+import { CLIENT_URL } from "@/constants";
+
 function ProductCover({ photo, brand = "نایک", href }) {
   return (
     <div className="relative min-h-[225px] lg:w-[310px] lg:h-[375px] xl:w-[392px] xl:h-115.5 border border-cbcbcb rounded-medium overflow-hidden group">
@@ -10,7 +12,7 @@ function ProductCover({ photo, brand = "نایک", href }) {
       </div>
 
       <div className="absolute bottom-0">
-        <img src="./svg/shape.svg" alt="" />
+        <img src={`${CLIENT_URL}/svg/shape.svg`} alt="" />
         <div className="absolute bottom-2 sm:bottom-4 lg:bottom-7 xl:bottom-10.5 right-1.5 sm:right-4 text-white font-IRANSansX-Medium lg:font-IRANSansX-DemiBold text-[10px] sm:text-xs lg:text-base xl:text-lg space-y-1.5 lg:space-y-2">
           <p>جدید ترین تخفیفات فصل برند {brand}</p>
           <p>

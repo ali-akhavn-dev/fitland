@@ -18,7 +18,7 @@ function AppLayout() {
           <ScrollRestoration />
           {hasTopbar && (
             <Topbar>
-              <p>با عضویت در فیت لند اولین ارسال را مهمون ما باش :)</p>
+              <p>این پروژه در حال توسعه است. بعضی از بخش‌ها هنوز کامل نیستند:)</p>
             </Topbar>
           )}
           <div className="flex flex-col h-screen justify-between">
