@@ -41,6 +41,6 @@ const router = createBrowserRouter([
       },
     ],
   },
-]);
+], { basename: "/fitland" });
 
 export default router;
