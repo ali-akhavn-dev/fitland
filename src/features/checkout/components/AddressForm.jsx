@@ -5,9 +5,13 @@ import Checkbox from "@/components/ui/Checkbox";
 import FloatingInput from "@/components/ui/Input/FloatingInput";
 import CheckoutSelectField from "./CheckoutSelectField";
 import useNewAddress from "../hooks/useNewAddress";
+import useReverseGeocding from "../hooks/useReverseGeocding";
 
 function AddressForm({ position, setStep, onReset, onRefresh }) {
   const { provinces, isLoading, error: provinceError } = useProvinces();
+
+  const { geography, isLoading: geographyLoading } =
+    useReverseGeocding(position);
 
   const {
     addressForm,
@@ -20,6 +24,9 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
     handleChangeRecipient,
     handleSubmitAddress,
   } = useNewAddress(position, onReset, onRefresh);
+
+  const province = geography.subdivisions?.ostan?.title;
+  const city = geography.subdivisions?.shahr?.title;
 
   const returnToMapStep = () => {
     setStep("map");
@@ -36,6 +43,7 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
 
             <CheckoutInput
               label="آدرس"
+              geocodeValue={geography.address}
               value={addressForm.address}
               name="address"
               onChange={handleChangeAddress}
@@ -59,6 +67,8 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
             <div className="flex flex-col gap-8 lg:frame lg:px-5.5 lg:py-6">
               <div className="flex flex-col gap-8 lg:gap-5 lg:flex-row lg:*:grow">
                 <CheckoutSelectField
+                  value={province ?? addressForm.provinceId}
+                  geocodeValue={province}
                   label="استان"
                   name="provinceId"
                   options={provinces}
@@ -67,6 +77,8 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
                 />
 
                 <CheckoutSelectField
+                  value={city ?? addressForm.cityId}
+                  geocodeValue={city}
                   name="cityId"
                   label="شهر"
                   options={cities}
@@ -103,7 +115,6 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
                   required
                   onValidation={checkValidation}
                 />
-                <div className=""></div>
               </div>
             </div>
           </div>

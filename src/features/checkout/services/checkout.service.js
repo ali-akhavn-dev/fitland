@@ -1,4 +1,7 @@
+import axios from "axios";
+
 import api from "@/services/api";
+import { API_KEY, MAP_BASE_URL } from "@/constants/map";
 
 const getAllProvince = async (signal) => {
   const { data } = await api.get("/locations/provinces", { signal });
@@ -37,11 +40,27 @@ const deleteUserAddress = async (addressId) => {
   return data;
 };
 
+const getReverseGeocode = async (lat, lng) => {
+  const params = new URLSearchParams({
+    key: API_KEY,
+    location: `${lng},${lat}`,
+    local_address: true,
+    approx_address: true,
+    subdivision: true,
+  });
+
+  const query = params.toString();
+
+  const { data } = await axios.get(`${MAP_BASE_URL}/reverse?${query}`);
+  return data;
+};
+
 export {
   getUserAddresses,
   addNewAddress,
   updateDefaultAddress,
   deleteUserAddress,
   getAllProvince,
+  getReverseGeocode,
   getCities,
 };

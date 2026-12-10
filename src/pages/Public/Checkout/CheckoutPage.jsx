@@ -8,7 +8,6 @@ import CheckoutSidebar from "@/features/checkout/components/CheckoutSidebar";
 import useAddress from "@/features/checkout/hooks/useAddress";
 import Button from "@/components/ui/Button/Button";
 import MapModal from "@/features/checkout/components/MapModal";
-import { MapContainer, Marker, TileLayer } from "react-leaflet";
 
 function CheckoutPage() {
   const [isOpenModal, setIsOpenModal] = useState(false);

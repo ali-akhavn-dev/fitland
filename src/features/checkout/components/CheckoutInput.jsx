@@ -52,7 +52,7 @@ function CheckoutInput({
       />
 
       <label
-        className={`peer-focus-within:scale-90 peer-focus-within:top-0 peer-focus-within:px-2 peer-focus-within:mr-2 ${shouldFloat ? "top-0 scale-90 px-2 mr-2 text-868686" : "mr-4 scale-100"} ${hasValue && !error ? "text-secondary!" : "text-adadad"} ${error ? "text-error-2" : ""} w-fit text-sm bg-white pointer-events-none absolute-center right-0 origin-top-right transition-all duration-200 ease-out`}
+        className={`peer-focus-within:scale-90 peer-focus-within:top-0 peer-focus-within:px-2 peer-focus-within:mr-2 ${shouldFloat ? "top-0 scale-90 px-2 mr-2 text-868686" : "mr-4 scale-100"} ${hasValue && !error ? "text-secondary!" : "text-adadad"} ${error ? "text-error-2" : ""} w-fit text-sm bg-white pointer-events-none absolute-y-center right-0 origin-top-right transition-all duration-200 ease-out`}
       >
         {required && <span className="text-error-3">*</span>} {label}
       </label>
@@ -61,7 +61,7 @@ function CheckoutInput({
         <button
           onClick={() => onChange("", name)}
           type="button"
-          className="absolute-center left-2 flex-ic gap-2"
+          className="absolute-y-center left-2 flex-ic gap-2"
         >
           <CloseCircle size={20} />
         </button>

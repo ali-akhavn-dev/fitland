@@ -71,7 +71,7 @@ function CheckoutSelectField({
       />
 
       <label
-        className={`absolute ${shouldFloat ? "-top-2.25 scale-90 px-2 mr-2 text-868686" : "absolute-center right-0 mr-4 scale-100"} ${selectedOption ? "text-secondary!" : "text-adadad"} w-fit text-sm bg-white pointer-events-none transition-all duration-200 ease-out`}
+        className={`absolute ${shouldFloat ? "-top-2.25 scale-90 px-2 mr-2 text-868686" : "absolute-y-center right-0 mr-4 scale-100"} ${selectedOption ? "text-secondary!" : "text-adadad"} w-fit text-sm bg-white pointer-events-none transition-all duration-200 ease-out`}
       >
         {required && <span className="text-error-3">*</span>} {label}
       </label>
@@ -80,7 +80,7 @@ function CheckoutSelectField({
         <button
           onClick={() => onChange("", name)}
           type="button"
-          className="absolute-center left-2 flex-ic gap-2"
+          className="absolute-y-center left-2 flex-ic gap-2"
         >
           <CloseCircle size={20} />
         </button>
