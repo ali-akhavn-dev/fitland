@@ -1,13 +1,20 @@
 import { useState } from "react";
 
-import { ArrowLeft2 } from "iconsax-reactjs";
+import { Add, ArrowLeft2 } from "iconsax-reactjs";
 
 import NavButton from "@/components/ui/Button/NavButton";
 import StepProgressbar from "@/features/cart/components/StepProgressbar";
 import CheckoutSidebar from "@/features/checkout/components/CheckoutSidebar";
+import useAddress from "@/features/checkout/hooks/useAddress";
+import Button from "@/components/ui/Button/Button";
+import MapModal from "@/features/checkout/components/MapModal";
+import { MapContainer, Marker, TileLayer } from "react-leaflet";
 
 function CheckoutPage() {
   const [isOpenModal, setIsOpenModal] = useState(false);
+
+  const { addresses, isLoading, handleDeleteAddress, refreshAddresses } =
+    useAddress();
 
   const closeModal = () => setIsOpenModal(false);
   const openModal = () => setIsOpenModal(true);
@@ -30,11 +37,32 @@ function CheckoutPage() {
                 <ArrowLeft2 size={16} />
               </NavButton>
             </div>
+
+            {!isLoading && addresses.length === 0 && (
+              <div className="space-y-4">
+                <Button
+                  onClick={openModal}
+                  text="برای تحویل سفارش آدرس خود را ثبت کنید"
+                  className="h-12 mr-auto bg-transparent text-primary border border-primary"
+                >
+                  <Add />
+                </Button>
+              </div>
+            )}
           </div>
 
           <CheckoutSidebar />
         </section>
       </div>
+
+      {isOpenModal && (
+        <MapModal
+          addresses={addresses}
+          isOpen={isOpenModal}
+          onClose={closeModal}
+          onDeleteAddress={handleDeleteAddress}
+        />
+      )}
     </>
   );
 }

@@ -1,0 +1,43 @@
+import { useState } from "react";
+
+import Modal from "@/components/ui/Modal";
+import CheckoutMap from "./CheckoutMap";
+import { INITIAL_POSITION } from "@/constants/map";
+
+function MapModal({ addresses, isOpen, onClose, onDeleteAddress }) {
+  const [step, setStep] = useState("map"); // initial, map , confirm
+  const [position, setPosition] = useState(INITIAL_POSITION);
+
+  const handleResetModal = () => {
+    onClose();
+    setStep("initial");
+    setPosition(INITIAL_POSITION);
+  };
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={handleResetModal}
+      overlayClose={false}
+      title={
+        step === "initial"
+          ? "آدرس های شما"
+          : step === "confirm"
+            ? "جزئیات آدرس شما"
+            : "انتخاب موقعیت مکانی"
+      }
+      iconSize={24}
+      modalClassName="max-w-full lg:max-w-228 max-h-full p-6 [&>.header]:text-neutral-black lg:[&>.header]:text-[20px]"
+    >
+      {step === "map" && (
+        <CheckoutMap
+          position={position}
+          setPosition={setPosition}
+          setStep={setStep}
+        />
+      )}
+    </Modal>
+  );
+}
+
+export default MapModal;

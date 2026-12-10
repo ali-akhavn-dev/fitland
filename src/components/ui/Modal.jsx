@@ -7,6 +7,7 @@ function Modal({
   onClose,
   overlayClose = true,
   className = "",
+  modalClassName = ""
 }) {
   if (!isOpen) {
     return null;
@@ -19,7 +20,7 @@ function Modal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="modal w-full max-w-92.5 mx-2.5 bg-white rounded-small p-4 max-h-[90vh] overflow-auto"
+        className={`modal w-full max-w-92.5 mx-2.5 bg-white rounded-small p-4 max-h-[90vh] overflow-auto ${modalClassName}`}
       >
         <div className="header flex-between border-b border-cbcbcb pb-2 bg-white">
           <p className="font-IRANSansX-Medium">{title}</p>
