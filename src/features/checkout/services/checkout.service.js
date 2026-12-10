@@ -1,9 +1,7 @@
 import api from "@/services/api";
 
-const getAllProvince = async (controller) => {
-  const { data } = await api.get("/locations/provinces", {
-    signal: controller.signal,
-  });
+const getAllProvince = async (signal) => {
+  const { data } = await api.get("/locations/provinces", { signal });
   return data;
 };
 
