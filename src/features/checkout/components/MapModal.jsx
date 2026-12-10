@@ -3,9 +3,11 @@ import { useState } from "react";
 import Modal from "@/components/ui/Modal";
 import CheckoutMap from "./CheckoutMap";
 import { INITIAL_POSITION } from "@/constants/map";
+import NoAddress from "./NoAddress";
+import AddressForm from "./AddressForm";
 
 function MapModal({ addresses, isOpen, onClose, onDeleteAddress }) {
-  const [step, setStep] = useState("map"); // initial, map , confirm
+  const [step, setStep] = useState("initial"); // initial, map , confirm
   const [position, setPosition] = useState(INITIAL_POSITION);
 
   const handleResetModal = () => {
@@ -29,6 +31,12 @@ function MapModal({ addresses, isOpen, onClose, onDeleteAddress }) {
       iconSize={24}
       modalClassName="max-w-full lg:max-w-228 max-h-full p-6 [&>.header]:text-neutral-black lg:[&>.header]:text-[20px]"
     >
+      {step === "initial" && addresses.length === 0 && (
+        <NoAddress setStep={setStep} />
+      )}
+
+      {step === "confirm" && <AddressForm />}
+
       {step === "map" && (
         <CheckoutMap
           position={position}

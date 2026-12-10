@@ -8,7 +8,7 @@ import CustomMarker from "./customMarker";
 function MapEvents({ onChangePosition, onMoveStart, onMoveEnd }) {
   useMapEvents({
     movestart() {
-      onMoveStart();
+      onMoveStart?.();
     },
 
     moveend(event) {
@@ -25,6 +25,8 @@ function AddressMap({
   zoom = 10,
   hasScroll = true,
   onChangePosition = () => {},
+  dragging = true,
+  zoomControl = true,
   height = "420px",
   markerSize = 48,
   className = "",
@@ -36,7 +38,9 @@ function AddressMap({
       <MapContainer
         center={position}
         zoom={zoom}
+        zoomControl={zoomControl}
         scrollWheelZoom={hasScroll}
+        dragging={dragging}
         attributionControl={false}
         style={{ height, width: "100%", zIndex: 5 }}
       >
