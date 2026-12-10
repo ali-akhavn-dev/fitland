@@ -1,5 +1,24 @@
 import api from "@/services/api";
 
+const getAllProvince = async (controller) => {
+  const { data } = await api.get("/locations/provinces", {
+    signal: controller.signal,
+  });
+  return data;
+};
+
+const getCities = async (provinceId, signal) => {
+  const params = new URLSearchParams();
+
+  if (provinceId) {
+    params.set("provinceId", provinceId);
+  }
+  const query = params.toString();
+
+  const { data } = await api.get(`/locations/cities?${query}`, { signal });
+  return data;
+};
+
 const getUserAddresses = async (signal) => {
   const { data } = await api.get("/addresses", { signal: signal });
   return data;
@@ -25,4 +44,6 @@ export {
   addNewAddress,
   updateDefaultAddress,
   deleteUserAddress,
+  getAllProvince,
+  getCities,
 };
