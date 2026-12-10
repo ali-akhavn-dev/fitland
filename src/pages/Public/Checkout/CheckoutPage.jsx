@@ -61,6 +61,7 @@ function CheckoutPage() {
           isOpen={isOpenModal}
           onClose={closeModal}
           onDeleteAddress={handleDeleteAddress}
+          onRefresh={refreshAddresses}
         />
       )}
     </>
