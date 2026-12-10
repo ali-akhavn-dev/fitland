@@ -5,6 +5,7 @@ import CheckoutMap from "./CheckoutMap";
 import { INITIAL_POSITION } from "@/constants/map";
 import NoAddress from "./NoAddress";
 import AddressForm from "./AddressForm";
+import UserAddresses from "./UserAddresses";
 
 function MapModal({ addresses, isOpen, onClose, onRefresh, onDeleteAddress }) {
   const [step, setStep] = useState("initial"); // initial, map , confirm
@@ -33,6 +34,15 @@ function MapModal({ addresses, isOpen, onClose, onRefresh, onDeleteAddress }) {
     >
       {step === "initial" && addresses.length === 0 && (
         <NoAddress setStep={setStep} />
+      )}
+
+      {step === "initial" && addresses.length > 0 && (
+        <UserAddresses
+          setStep={setStep}
+          addresses={addresses}
+          onClose={onClose}
+          onDeleteAddress={onDeleteAddress}
+        />
       )}
 
       {step === "confirm" && (
