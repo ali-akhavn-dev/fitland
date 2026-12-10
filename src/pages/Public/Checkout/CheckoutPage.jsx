@@ -8,6 +8,7 @@ import CheckoutSidebar from "@/features/checkout/components/CheckoutSidebar";
 import useAddress from "@/features/checkout/hooks/useAddress";
 import Button from "@/components/ui/Button/Button";
 import MapModal from "@/features/checkout/components/MapModal";
+import CheckoutDefaultAddress from "@/features/checkout/components/CheckoutDefaultAddress";
 
 function CheckoutPage() {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -36,6 +37,14 @@ function CheckoutPage() {
                 <ArrowLeft2 size={16} />
               </NavButton>
             </div>
+
+            {/* has Address */}
+            {!isLoading && addresses.length > 0 && (
+              <CheckoutDefaultAddress
+                addresses={addresses}
+                onOpen={openModal}
+              />
+            )}
 
             {!isLoading && addresses.length === 0 && (
               <div className="space-y-4">

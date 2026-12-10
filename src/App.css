@@ -188,6 +188,11 @@
   @apply absolute top-1/2 left-1/2 -translate-1/2;
 }
 
+@utility frame {
+  @apply border border-cbcbcb rounded-medium;
+}
+
+
 /* ========== Components ========== */
 @layer components {
   .btn {
