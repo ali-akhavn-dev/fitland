@@ -25,7 +25,7 @@ function CheckoutDefaultAddress({ addresses, onOpen }) {
       <Button
         onClick={onOpen}
         text="افزودن آدرس جدید"
-        className="w-46! h-10 mr-auto bg-transparent text-primary border border-primary"
+        className="w-46! h-10 mr-auto bg-transparent text-primary border border-primary text-sm lg:text-base"
       >
         <LocationAdd size={20} />
       </Button>

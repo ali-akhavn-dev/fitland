@@ -54,7 +54,7 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
             <Button
               onClick={returnToMapStep}
               dir="ltr"
-              className="w-max mr-auto bg-transparent font-IRANSansX-Regular text-primary"
+              className="w-max mr-auto bg-transparent font-IRANSansX-Regular text-sm lg:text-base text-primary"
               text="تغییر موقعیت مکانی"
             ></Button>
           </div>
@@ -164,7 +164,7 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
       <Button
         onClick={handleSubmitAddress}
         text="ثبت آدرس"
-        className="w-34! h-14 mr-auto text-white bg-secondary-400"
+        className="w-28! h-12! lg:w-34! lg:h-14 mr-auto text-white bg-secondary-400"
       ></Button>
     </div>
   );

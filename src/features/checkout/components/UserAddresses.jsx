@@ -30,11 +30,11 @@ function UserAddresses({
             <div
               key={item._id}
               onClick={() => handleChangeDefaultAddress(item._id)}
-              className={`flex justify-between p-4 frame cursor-pointer ${defaultAddress?._id === item._id ? "border-primary" : ""}`}
+              className={`flex justify-between gap-3 p-3 lg:p-4 frame cursor-pointer transition-all ${defaultAddress?._id === item._id ? "border-primary" : "hover:shadow-[0_0_6px_0_rgba(0,0,0,0.1)]"}`}
             >
-              <div className="[&>span]:block [&>span]:pr-8 text-sm space-y-2">
+              <div className="[&>span]:block [&>span]:pr-7 [&>span]:lg:pr-8 [&>span]:text-xs [&>span]:lg:text-sm text-sm space-y-2">
                 <div className="flex-ic gap-2">
-                  <Location />
+                  <Location className="size-5 lg:size-6" />
                   <p className="font-IRANSansX-Medium">
                     استان {item.province}، {item.city}
                   </p>
@@ -49,7 +49,7 @@ function UserAddresses({
                 <Button
                   onClick={(e) => hadnleDeleteAddress(e, item._id)}
                   text="حذف"
-                  className="px-3 py-2 bg-transparent"
+                  className="gap-1! lg:gap-2! lg:px-3 py-2 text-sm lg:text-sm bg-transparent"
                 >
                   <Trash size={20} />
                 </Button>
@@ -65,7 +65,7 @@ function UserAddresses({
           className="w-40! h-10 bg-white text-primary"
           text="افزودن آدرس جدید"
         >
-          <Add />
+          <Add className="size-5 lg:size-6" />
         </Button>
       </div>
     </div>

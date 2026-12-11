@@ -22,7 +22,7 @@ function NoAddress({ setStep }) {
           className="w-40! h-10 bg-white text-primary"
           text="افزودن آدرس جدید"
         >
-          <Add />
+          <Add className="size-5 lg:size-6" />
         </Button>
       </div>
     </div>

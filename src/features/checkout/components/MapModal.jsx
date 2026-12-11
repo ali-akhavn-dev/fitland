@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Modal from "@/components/ui/Modal";
 import CheckoutMap from "./CheckoutMap";
@@ -23,6 +23,14 @@ function MapModal({
     setStep("initial");
     setPosition(INITIAL_POSITION);
   };
+
+  useEffect(() => {
+    document.body.classList.add("overflow-y-hidden");
+
+    return () => {
+      document.body.classList.remove("overflow-y-hidden");
+    };
+  });
 
   return (
     <Modal
