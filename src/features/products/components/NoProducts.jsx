@@ -13,7 +13,7 @@ function NoProducts() {
 
   return (
     <div className="flex-center flex-col gap-10">
-      <div>
+      <div className="min-h-60">
         <img src={noProducts} alt="" />
       </div>
       <span className="font-IRANSansX-Bold text-2xl text-secondary">

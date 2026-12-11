@@ -10,7 +10,7 @@ function NoFilterResults() {
 
   return (
     <div className="flex-center flex-col gap-10">
-      <div>
+      <div className="min-h-46.5 lg:min-h-81.5">
         <img src={noData} alt="" />
       </div>
       <span className="font-IRANSansX-DemiBold lg:font-IRANSansX-Bold text-[18px] lg:text-2xl text-secondary">
