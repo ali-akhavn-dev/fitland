@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   deleteUserAddress,
   getUserAddresses,
+  updateDefaultAddress,
 } from "../services/checkout.service";
 
 function useAddress() {
@@ -39,6 +40,22 @@ function useAddress() {
     fetchUserAddresses();
   };
 
+  const changeDefaultAddress = async (id) => {
+    if (!id) return;
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      await updateDefaultAddress(id);
+      refreshAddresses();
+    } catch (error) {
+      setError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleDeleteAddress = async (id) => {
     setIsDeleting(true);
     setError(false);
@@ -67,6 +84,7 @@ function useAddress() {
     isDeleting,
     error,
     handleDeleteAddress,
+    changeDefaultAddress,
     refreshAddresses,
   };
 }

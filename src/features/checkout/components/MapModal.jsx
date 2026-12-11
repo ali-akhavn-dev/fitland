@@ -7,7 +7,14 @@ import NoAddress from "./NoAddress";
 import AddressForm from "./AddressForm";
 import UserAddresses from "./UserAddresses";
 
-function MapModal({ addresses, isOpen, onClose, onRefresh, onDeleteAddress }) {
+function MapModal({
+  addresses,
+  isOpen,
+  onClose,
+  onRefresh,
+  onDeleteAddress,
+  onChangeDefaultAddress,
+}) {
   const [step, setStep] = useState("initial"); // initial, map , confirm
   const [position, setPosition] = useState(INITIAL_POSITION);
 
@@ -42,6 +49,7 @@ function MapModal({ addresses, isOpen, onClose, onRefresh, onDeleteAddress }) {
           addresses={addresses}
           onClose={onClose}
           onDeleteAddress={onDeleteAddress}
+          onChangeDefaultAddress={onChangeDefaultAddress}
         />
       )}
 

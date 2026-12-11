@@ -2,9 +2,7 @@ import AddressMap from "@/components/common/Map/AddressMap";
 import Button from "@/components/ui/Button/Button";
 
 function CheckoutMap({ position, setPosition, setStep }) {
-  const handleConfirmLocation = () => {
-    setStep("confirm");
-  };
+  const handleConfirmLocation = () => setStep("confirm");
 
   return (
     <div className="space-y-5">

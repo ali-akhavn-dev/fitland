@@ -13,8 +13,13 @@ import CheckoutDefaultAddress from "@/features/checkout/components/CheckoutDefau
 function CheckoutPage() {
   const [isOpenModal, setIsOpenModal] = useState(false);
 
-  const { addresses, isLoading, handleDeleteAddress, refreshAddresses } =
-    useAddress();
+  const {
+    addresses,
+    isLoading,
+    handleDeleteAddress,
+    refreshAddresses,
+    changeDefaultAddress,
+  } = useAddress();
 
   const closeModal = () => setIsOpenModal(false);
   const openModal = () => setIsOpenModal(true);
@@ -69,6 +74,7 @@ function CheckoutPage() {
           isOpen={isOpenModal}
           onClose={closeModal}
           onDeleteAddress={handleDeleteAddress}
+          onChangeDefaultAddress={changeDefaultAddress}
           onRefresh={refreshAddresses}
         />
       )}

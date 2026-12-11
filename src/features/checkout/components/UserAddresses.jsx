@@ -7,6 +7,7 @@ function UserAddresses({
   setStep,
   onClose,
   onDeleteAddress,
+  onChangeDefaultAddress
 }) {
   const handleSetStep = () => setStep("map");
 
@@ -15,13 +16,14 @@ function UserAddresses({
     onDeleteAddress(id);
   };
 
-  const handleChangeDefaultAddress = () => {
+  const handleChangeDefaultAddress = (id) => {
+    onChangeDefaultAddress(id)
     onClose();
   };
 
   return (
     <div className="flex flex-col gap-5 select-none">
-      <div className="h-112.5 overflow-auto space-y-3">
+      <div className="custom-wrapper h-112.5 overflow-auto space-y-3 pl-2">
         {addresses.map((item) => {
           const defaultAddress = addresses.find((address) => address.isDefault);
           return (
@@ -34,7 +36,7 @@ function UserAddresses({
                 <div className="flex-ic gap-2">
                   <Location />
                   <p className="font-IRANSansX-Medium">
-                    استان {item.province}، شهر {item.city}
+                    استان {item.province}، {item.city}
                   </p>
                 </div>
                 <span className="line-clamp-1">{item.address}</span>
