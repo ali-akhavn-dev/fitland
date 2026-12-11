@@ -8,10 +8,9 @@ import useNewAddress from "../hooks/useNewAddress";
 import useReverseGeocding from "../hooks/useReverseGeocding";
 
 function AddressForm({ position, setStep, onReset, onRefresh }) {
-  const { provinces, isLoading, error: provinceError } = useProvinces();
+  const { provinces } = useProvinces();
 
-  const { geography, isLoading: geographyLoading } =
-    useReverseGeocding(position);
+  const { geography } = useReverseGeocding(position);
 
   const {
     addressForm,

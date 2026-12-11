@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { CloseCircle } from "iconsax-reactjs";
 
@@ -19,14 +19,18 @@ function CheckoutSelectField({
   const [focused, setFocused] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
+  const selectWrapperRef = useRef(null);
+
   const hasValue = value?.length > 0;
   const shouldFloat = focused || hasValue;
   const isDisabled = hasValue && geocodeValue;
 
-  //   console.log(hasValue);
-  //   console.log(geocodeValue);
-
   const selectedOption = options.find((option) => option.value === value);
+
+  useEffect(() => {
+    if (!selectWrapperRef.current) return;
+    selectWrapperRef.current.scrollTop = 0;
+  }, [selectedOption]);
 
   const handleFocus = () => {
     setFocused(true);
@@ -89,7 +93,8 @@ function CheckoutSelectField({
       {/* Options */}
       {options.length > 0 && (
         <div
-          className={`dropdown w-9/10 mx-auto lg:w-auto max-h-[140px] absolute inset-x-0 top-14 z-20 lg:max-h-46 overflow-auto rounded-small transition-all ease-in-out duration-300 origin-[60px_0] ${isOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"} shadow-[0_0_6px_2px_rgba(0,0,0,0.08)] ${optionsClassName}`}
+          className={`dropdown w-9/10 mx-auto lg:w-auto max-h-[140px] absolute inset-x-0 top-14 z-20 lg:max-h-46 overflow-auto rounded-small transition-all ease-in-out duration-180 origin-[60px_0] ${isOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"} shadow-[0_0_6px_2px_rgba(0,0,0,0.08)] ${optionsClassName}`}
+          ref={selectWrapperRef}
         >
           <ul className="bg-white rounded-small p-2 space-y-2 cursor-pointer">
             {options.map((option) => {
@@ -113,4 +118,4 @@ function CheckoutSelectField({
   );
 }
 
-export default CheckoutSelectField
+export default CheckoutSelectField;
