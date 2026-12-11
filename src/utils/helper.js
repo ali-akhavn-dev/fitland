@@ -24,4 +24,14 @@ const getDiscountedPrice = (price, discount) => {
   return price - (price * discount) / 100;
 };
 
-export { validateSchema, replaceClass, formatPrice, getDiscountedPrice };
+const getEnglishDigits = (value) => {
+  return value.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
+};
+
+export {
+  validateSchema,
+  replaceClass,
+  formatPrice,
+  getDiscountedPrice,
+  getEnglishDigits,
+};

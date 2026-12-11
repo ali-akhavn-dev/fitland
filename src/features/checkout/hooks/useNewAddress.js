@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 import { AuthContext } from "@/context/Auth";
 import { addressSchema } from "../validation/schema";
-import { validateSchema } from "@/utils/helper";
+import { getEnglishDigits, validateSchema } from "@/utils/helper";
 import { addNewAddress, getCities } from "../services/checkout.service";
 import { normalizeLocations } from "../utils";
 
@@ -34,6 +34,13 @@ function useNewAddress(position, onReset, onRefresh) {
   const { user } = useContext(AuthContext);
 
   const handleChangeAddress = (value, name) => {
+    if (name === "postalCode") {
+      return setAddressForm((prev) => ({
+        ...prev,
+        [name]: getEnglishDigits(value),
+      }));
+    }
+
     setAddressForm((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -93,7 +100,6 @@ function useNewAddress(position, onReset, onRefresh) {
       setAddressForm((prev) => ({ ...prev, cityId: "" }));
     }
   }, [addressForm.provinceId]);
-
 
   useEffect(() => {
     if (!isRecipient) {
