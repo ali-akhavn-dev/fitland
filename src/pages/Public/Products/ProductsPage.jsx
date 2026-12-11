@@ -36,7 +36,7 @@ function ProductsPage() {
 
   return (
     <div className="container">
-      <div>
+      <div className="min-h-screen">
         <div className="flex-between lg:hidden text-sm mt-4">
           <MobileProductFilter
             priceRange={priceRange}

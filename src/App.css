@@ -69,6 +69,16 @@
 
   /* ========== Scrollbar ========== */
 
+  body::-webkit-scrollbar {
+    @apply w-2.5;
+  }
+  body::-webkit-scrollbar-track {
+    @apply bg-ededed;
+  }
+  body::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-adadad border border-f9f9f9;
+  }
+
   .filter-wrapper::-webkit-scrollbar {
     @apply w-2;
   }
@@ -192,7 +202,6 @@
   @apply border border-cbcbcb rounded-medium;
 }
 
-
 /* ========== Components ========== */
 @layer components {
   .btn {
@@ -227,7 +236,6 @@
     @apply !size-9 bg-secondary-850 text-white;
   }
 
-
   /* ----- Product Details Page ----- */
   .product-thumbnail {
     @apply size-20 rounded-lg border border-cbcbcb cursor-pointer overflow-hidden opacity-50 transition-opacity;
@@ -235,7 +243,6 @@
   .swiper-slide-thumb-active .product-thumbnail {
     @apply !opacity-100 border-primary-700;
   }
-
 
   /* ----- Shopping Cart ----- */
   .cart-step {
@@ -250,7 +257,6 @@
   .cart-step--active + .cart-step-line {
     @apply bg-secondary-400 after:bg-secondary-400;
   }
-
 
   /* ----- Footer ----- */
   .footer-item {
