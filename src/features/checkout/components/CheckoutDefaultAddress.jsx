@@ -5,6 +5,7 @@ import { LocationAdd } from "iconsax-reactjs";
 import Button from "@/components/ui/Button/Button";
 import AddressCard from "./AddressCard";
 import { getShippingDates } from "../utils";
+import AddressCardSkelton from "@/components/ui/Skelton/AddressCardSkelton";
 
 function CheckoutDefaultAddress({ addresses, onOpen }) {
   const shippingDates = getShippingDates();

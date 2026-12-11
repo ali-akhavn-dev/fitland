@@ -9,6 +9,7 @@ import useAddress from "@/features/checkout/hooks/useAddress";
 import Button from "@/components/ui/Button/Button";
 import MapModal from "@/features/checkout/components/MapModal";
 import CheckoutDefaultAddress from "@/features/checkout/components/CheckoutDefaultAddress";
+import AddressCardSkelton from "@/components/ui/Skelton/AddressCardSkelton";
 
 function CheckoutPage() {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -42,6 +43,8 @@ function CheckoutPage() {
                 <ArrowLeft2 size={16} />
               </NavButton>
             </div>
+
+            {isLoading && <AddressCardSkelton />}
 
             {/* has Address */}
             {!isLoading && addresses.length > 0 && (
