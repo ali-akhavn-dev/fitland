@@ -13,6 +13,8 @@ import CheckoutPage from "./pages/Public/Checkout/CheckoutPage";
 import ProtectedRoute from "./layouts/ProtectedRoute";
 import { getMe } from "./features/auth/services/auth.service";
 import DashboardLayout from "./layouts/DashboardLayout";
+import ProfilePage from "./pages/User/ProfilePage";
+import AccountPage from "./pages/User/AccountPage";
 
 const router = createBrowserRouter(
   [
@@ -64,9 +66,26 @@ const router = createBrowserRouter(
         }
       },
       children: [
-        { index: true, element: <div>صفحه پروفایل</div> },
-        { path: "favorites", element: <div>صفحه علاقه مندی</div> },
-        { path: "addresses", element: <div>صفحه آدرس ها</div> },
+        {
+          index: true,
+          element: <ProfilePage />,
+          handle: { label: "حساب کاربری" },
+        },
+        {
+          path: "account",
+          element: <AccountPage />,
+          handle: { label: "حساب کاربری" },
+        },
+        {
+          path: "favorites",
+          element: <div>صفحه علاقه مندی</div>,
+          handle: { label: "علاقه مندی" },
+        },
+        {
+          path: "addresses",
+          element: <div>صفحه آدرس ها</div>,
+          handle: { label: "آدرس ها" },
+        },
       ],
     },
   ],
