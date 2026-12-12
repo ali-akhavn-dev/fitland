@@ -21,12 +21,12 @@ function DashboardLayout() {
           <main>
             <div className="container">
               {isDesktopSize ? (
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:mt-8 lg:mb-35">
+                <div className="grid grid-cols-4 gap-6 mt-8 mb-35">
                   <ProfileSidebar />
                   <Outlet context={user} />
                 </div>
               ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:mt-8 lg:mb-35">
+                <div className="grid grid-cols-1 gap-6">
                   <Outlet context={user} />
                 </div>
               )}
