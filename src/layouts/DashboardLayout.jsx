@@ -1,8 +1,11 @@
+import useMediaQuery from "@/hooks/useMediaQuery";
 import { useLoaderData } from "react-router";
 
 function DashboardLayout() {
   const user = useLoaderData();
-  console.log(user);
+
+  const isDesktopSize = useMediaQuery("(min-width: 1024px)");
+
 
   return <div>DashboardLayout</div>;
 }
