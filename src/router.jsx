@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 
 import AppLayout from "./layouts/AppLayout";
 import AuthLayout from "./layouts/AuthLayout";
@@ -11,6 +11,8 @@ import ProductDetailsPage from "./pages/Public/Products/ProductDetailsPage";
 import CartPage from "./pages/Public/Cart/CartPage";
 import CheckoutPage from "./pages/Public/Checkout/CheckoutPage";
 import ProtectedRoute from "./layouts/ProtectedRoute";
+import { getMe } from "./features/auth/services/auth.service";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 const router = createBrowserRouter(
   [
@@ -48,6 +50,23 @@ const router = createBrowserRouter(
           element: <RegisterForm />,
           handle: { stage: "register" },
         },
+      ],
+    },
+    {
+      path: "profile",
+      element: <DashboardLayout />,
+      loader: async () => {
+        try {
+          const { data } = await getMe();
+          return data.user;
+        } catch (error) {
+          return redirect("/auth");
+        }
+      },
+      children: [
+        { index: true, element: <div>صفحه پروفایل</div> },
+        { path: "favorites", element: <div>صفحه علاقه مندی</div> },
+        { path: "addresses", element: <div>صفحه آدرس ها</div> },
       ],
     },
   ],
