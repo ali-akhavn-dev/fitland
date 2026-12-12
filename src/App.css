@@ -258,6 +258,11 @@
     @apply bg-secondary-400 after:bg-secondary-400;
   }
 
+  /* ----- Profile ----- */
+  .profile-link {
+    @apply h-full flex-ic gap-2 py-6 border-b border-ededed transition-colors;
+  }
+
   /* ----- Footer ----- */
   .footer-item {
     @apply select-none [&>p]:inline-block before:size-1 before:inline-block before:ml-1.5 lg:before:ml-2 before:bg-cbcbcb before:rounded-full;
