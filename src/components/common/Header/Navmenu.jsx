@@ -38,7 +38,7 @@ function Navmenu({ onToggle, isOpen }) {
             </button>
           </div>
 
-          <Link to={user ? "/dashboard" : "/auth"} className="flex-between">
+          <Link to={user ? "/profile" : "/auth"} className="flex-between">
             <div className="flex-ic gap-3">
               <span className="bg-ededed flex-center size-12 rounded-full">
                 <User />
