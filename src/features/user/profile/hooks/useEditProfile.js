@@ -1,5 +1,7 @@
 import { useContext, useState } from "react";
 
+import { useOutletContext } from "react-router";
+
 import { toast } from "sonner";
 
 import { AuthContext } from "@/context/Auth";
@@ -9,7 +11,8 @@ import { createProfileBody } from "../utils";
 import { profileSchema } from "../validation/schema";
 
 function useEditProfile() {
-  const { user, refreshUser } = useContext(AuthContext);
+  const user = useOutletContext();
+  const { refreshUser } = useContext(AuthContext);
 
   const [profile, setProfile] = useState({
     fullName: user.fullName,
@@ -19,6 +22,7 @@ function useEditProfile() {
     gender: user?.gender ?? "",
   });
   const [pending, setPending] = useState(null);
+
 
   const handleChange = (value, name) => {
     setProfile((prev) => ({ ...prev, [name]: value }));
@@ -45,7 +49,6 @@ function useEditProfile() {
       const { data } = await editProfile(body);
       refreshUser();
       toast.success(data.message);
-      
     } catch (error) {
       toast.error(error.data.message || "خطا در ویرایش پروفایل");
     } finally {
