@@ -6,6 +6,7 @@ import { AuthContext } from "@/context/Auth";
 import { validateSchema } from "@/utils/helper";
 import { editProfile } from "../services/profile.service";
 import { createProfileBody } from "../utils";
+import { profileSchema } from "../validation/schema";
 
 function useEditProfile() {
   const { user, refreshUser } = useContext(AuthContext);
@@ -23,15 +24,15 @@ function useEditProfile() {
     setProfile((prev) => ({ ...prev, [name]: value }));
   };
 
-  //   const checkValidation = (setError) => {
-  //     setError("");
+  const checkValidation = (setError) => {
+    setError("");
 
-  //     const isProflieValid = validateSchema(profileSchema, profile);
-  //     const validationOutput = profileSchema.safeParse(profile);
-  //     if (!isProflieValid) {
-  //       setError(validationOutput.error.issues.at(0).message);
-  //     }
-  //   };
+    const isProflieValid = validateSchema(profileSchema, profile);
+    const validationOutput = profileSchema.safeParse(profile);
+    if (!isProflieValid) {
+      setError(validationOutput.error.issues.at(0).message);
+    }
+  };
 
   const handleSubmitForm = async () => {
     const body = createProfileBody(profile, user);
@@ -52,7 +53,7 @@ function useEditProfile() {
     }
   };
 
-  return { profile, pending, handleChange, handleSubmitForm };
+  return { profile, pending, handleChange, handleSubmitForm, checkValidation };
 }
 
 export default useEditProfile;
