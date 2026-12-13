@@ -21,7 +21,7 @@ function AppLayout() {
               <p>این پروژه در حال توسعه است. بعضی از بخش‌ها هنوز کامل نیستند:)</p>
             </Topbar>
           )}
-          <div className="flex flex-col h-screen justify-between">
+          <div className="flex flex-col min-h-380 justify-between">
             <Header />
 
             <main>
