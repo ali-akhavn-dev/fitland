@@ -32,6 +32,7 @@
 - [Product Details](#product-details)
 - [Shopping Cart](#shopping-cart)
 - [Checkout and Address Selection](#checkout-and-address-selection)
+- [User Account Management](#user-account-management)
 - [OTP Authentication](#otp-authentication)
 - [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
@@ -43,7 +44,7 @@
 
 FitLand is a Persian, right-to-left online store for sports products. This repository contains the React frontend, while the backend is maintained in a separate repository.
 
-The app brings together product browsing, search, customer accounts, shopping cart management, and checkout address selection. Users can choose a delivery location on a map, enter or edit the address, and save it to their account. The project is currently under development.
+The app brings together product browsing, search, user account management, shopping cart management, and checkout address selection. Users can choose a delivery location on a map, enter or edit the address, and save it to their account. The account panel also lets users edit their profile information and change or remove their avatar. The project is currently under development.
 
 [Open the FitLand live demo](https://ali-akhavn-dev.github.io/fitland/)
 
@@ -59,6 +60,7 @@ The app brings together product browsing, search, customer accounts, shopping ca
 - **Related products:** Discover related items from a product's detail page.
 - **Shopping cart:** Manage cart items, selected variants, and quantities, with totals kept in sync with the backend.
 - **Checkout address selection:** Choose a delivery location on a map, enter or edit the address, and save it to the user's account.
+- **User account panel:** Edit user profile information and change or remove the account avatar.
 
 ## Product Details
 
@@ -81,10 +83,18 @@ The shopping cart is connected to the backend's authenticated cart functionality
 The checkout page lets users save a delivery address to their account:
 
 - Select the delivery location on the map.
-- Enter or remove the address details.
+- Enter or edit the address details.
 - Submit and save the address to the user's account.
 
 The map interface uses Leaflet, React Leaflet, and Parsimap tiles.
+
+## User Account Management
+
+The user account panel includes profile management features:
+
+- Edit user information.
+- Change the account avatar.
+- Remove the account avatar.
 
 ## OTP Authentication
 
@@ -177,8 +187,9 @@ frontend/
 │   │   ├── categories/                 # Category browsing
 │   │   ├── comments/                   # Product comments and submission
 │   │   ├── products/                   # Product catalog and details
-│   │   └── search/                     # Product search
-│   │                 
+│   │   ├── search/                     # Product search
+│   │   └── user/                       # User account features
+│   │       └── profile/                # User profile and avatar management
 │   ├── hooks/                          # Reusable React hooks
 │   ├── layouts/                        # Shared page layouts
 │   ├── pages/                          # Route-level pages, including checkout
