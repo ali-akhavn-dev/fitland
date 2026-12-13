@@ -14,11 +14,17 @@ import {
 import NavmenuItem from "./NavmenuItem";
 import { AuthContext } from "@/context/Auth";
 import useCategories from "@/features/categories/hooks/useCategories";
-import { CLIENT_URL } from "@/constants";
+import { BASE_URL_IMAGE, CLIENT_URL } from "@/constants";
+import defaultImg from "@/assets/images/product/avatar.jpg";
 
 function Navmenu({ onToggle, isOpen }) {
   const { user, isLoading: authIsLoading } = useContext(AuthContext);
+
   const { categories, isLoading } = useCategories();
+
+  const avatarSrc = user?.avatar
+    ? `${BASE_URL_IMAGE}${user?.avatar}`
+    : defaultImg;
 
   return (
     <div className="lg:hidden text-neutral-black">
@@ -28,7 +34,11 @@ function Navmenu({ onToggle, isOpen }) {
         <header className="flex flex-col gap-10 border-b border-cbcbcb pb-7">
           <div className="w-full flex-between">
             <Link to="/">
-              <img className="w-28" src={`${CLIENT_URL}/svg/app-logo.svg`} alt="logo" />
+              <img
+                className="w-28"
+                src={`${CLIENT_URL}/svg/app-logo.svg`}
+                alt="logo"
+              />
               <span className="text-[10px] text-868686 mt-2 select-none">
                 فروشگاه لوازم ورزشی فیت‌لند
               </span>
@@ -40,9 +50,14 @@ function Navmenu({ onToggle, isOpen }) {
 
           <Link to={user ? "/profile" : "/auth"} className="flex-between">
             <div className="flex-ic gap-3">
-              <span className="bg-ededed flex-center size-12 rounded-full">
-                <User />
-              </span>
+              <div className="size-12 ">
+                <img
+                  className="size-full object-cover rounded-full"
+                  src={avatarSrc}
+                  alt="avatar"
+                />
+              </div>
+
               {!authIsLoading && user ? (
                 <div className="h-12 flex flex-col justify-between">
                   <span className="text-sm line-clamp-1">{user.fullName}</span>
