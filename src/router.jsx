@@ -15,6 +15,7 @@ import { getMe } from "./features/auth/services/auth.service";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProfilePage from "./pages/User/ProfilePage";
 import AccountPage from "./pages/User/AccountPage";
+import EditProfile from "./features/user/profile/components/EditProfile";
 
 const router = createBrowserRouter(
   [
@@ -74,6 +75,11 @@ const router = createBrowserRouter(
         {
           path: "account",
           element: <AccountPage />,
+          handle: { label: "حساب کاربری" },
+        },
+        {
+          path: "account-info",
+          element: <EditProfile />,
           handle: { label: "حساب کاربری" },
         },
         {
