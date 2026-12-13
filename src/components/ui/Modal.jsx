@@ -1,14 +1,25 @@
 import { CloseSquare } from "iconsax-reactjs";
+import { useEffect } from "react";
 
 function Modal({
   isOpen,
   children,
   title,
   onClose,
+  hideScrollbar = true,
   overlayClose = true,
   className = "",
-  modalClassName = ""
+  modalClassName = "",
 }) {
+  useEffect(() => {
+    if(!hideScrollbar) return;
+    document.body.classList.add("overflow-y-hidden");
+
+    return () => {
+      document.body.classList.remove("overflow-y-hidden");
+    };
+  }, []);
+
   if (!isOpen) {
     return null;
   }

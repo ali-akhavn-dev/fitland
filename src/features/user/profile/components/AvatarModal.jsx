@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import { Camera, DocumentUpload, Trash } from "iconsax-reactjs";
 
@@ -19,14 +19,6 @@ function AvatarModal({ isOpen, onClose }) {
   } = useAvatar();
 
   const inputRef = useRef(null);
-
-  useEffect(() => {
-    document.body.classList.add("overflow-y-hidden");
-
-    return () => {
-      document.body.classList.remove("overflow-y-hidden");
-    };
-  }, []);
 
   const handleCancel = () => {
     resetAvatar();

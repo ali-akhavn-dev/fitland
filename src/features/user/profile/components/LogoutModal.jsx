@@ -1,16 +1,7 @@
 import Button from "@/components/ui/Button/Button";
 import Modal from "@/components/ui/Modal";
-import { useEffect } from "react";
 
 function LogoutModal({ isOpen, onClose, onCancel, onLogout }) {
-  useEffect(() => {
-    document.body.classList.add("overflow-y-hidden");
-
-    return () => {
-      document.body.classList.remove("overflow-y-hidden");
-    };
-  }, []);
-
   return (
     <Modal
       isOpen={isOpen}

@@ -12,6 +12,7 @@ function CartModal({ onClose, isOpen, cartItem }) {
       isOpen={isOpen}
       onClose={onClose}
       title="این کالا به سبد خریدت اضافه شد!"
+      hideScrollbar={false}
       className="[&_p]:text-success-3"
     >
       <div className="flex gap-2">

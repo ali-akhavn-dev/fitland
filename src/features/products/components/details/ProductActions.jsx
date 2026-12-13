@@ -112,11 +112,13 @@ function ProductActions({ product, variant }) {
         )}
       </div>
 
-      <CartModal
-        onClose={closeModal}
-        isOpen={isOpenModal}
-        cartItem={cartItem}
-      />
+      {isOpenModal && (
+        <CartModal
+          onClose={closeModal}
+          isOpen={isOpenModal}
+          cartItem={cartItem}
+        />
+      )}
     </>
   );
 }
