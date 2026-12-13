@@ -8,7 +8,7 @@ import Navmenu from "./Navmenu";
 import Navbar from "./Navbar";
 import { CLIENT_URL } from "@/constants";
 
-function Header() {
+function Header({ hasSearchBox = true }) {
   const [isNavmenuOpen, setIsNavmenuOpen] = useState(false);
 
   const toggleNavmenu = () => {
@@ -41,7 +41,7 @@ function Header() {
             <CartButton />
           </div>
 
-          <ProductSearchBox />
+          {hasSearchBox && <ProductSearchBox />}
         </div>
 
         <Navmenu onToggle={toggleNavmenu} isOpen={isNavmenuOpen} />
