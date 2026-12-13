@@ -4,8 +4,20 @@ import { Camera, DocumentUpload, Trash } from "iconsax-reactjs";
 
 import Button from "@/components/ui/Button/Button";
 import Modal from "@/components/ui/Modal";
+import useAvatar from "../hooks/useAvatar";
+import { BASE_URL_IMAGE } from "@/constants";
+import defaultImg from "@/assets/images/product/avatar.jpg";
 
 function AvatarModal({ isOpen, onClose }) {
+  const {
+    user,
+    previewURL,
+    handleEditAvatar,
+    handleShowPreview,
+    handleRemoveAvatar,
+    resetAvatar,
+  } = useAvatar();
+
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -17,9 +29,14 @@ function AvatarModal({ isOpen, onClose }) {
   }, []);
 
   const handleCancel = () => {
-    // resetAvatar
+    resetAvatar();
     onClose();
   };
+
+  const avatarSrc =
+    previewURL ||
+    (user?.avatar && `${BASE_URL_IMAGE}${user?.avatar}`) ||
+    defaultImg;
 
   return (
     <Modal
@@ -37,8 +54,8 @@ function AvatarModal({ isOpen, onClose }) {
           <div className="relative size-40 shadow-[0_2px_15px_4px_rgba(0,0,0,0.1)] rounded-full">
             <img
               className="size-full object-cover rounded-full"
-              src=""
-              alt=""
+              src={avatarSrc}
+              alt="avatar"
             />
             <div className="flex-center size-8 rounded-full bg-primary absolute bottom-2 right-1">
               <Camera className="text-white" size={18} />
@@ -46,7 +63,13 @@ function AvatarModal({ isOpen, onClose }) {
           </div>
 
           <div>
-            <input ref={inputRef} type="file" hidden accept="image/*" />
+            <input
+              ref={inputRef}
+              type="file"
+              hidden
+              accept="image/*"
+              onChange={handleShowPreview}
+            />
             <Button
               onClick={() => inputRef.current?.click()}
               text="انتخاب تصویر"
@@ -63,7 +86,11 @@ function AvatarModal({ isOpen, onClose }) {
 
       {/* Footer */}
       <div className="flex-between">
-        <Button text="حذف تصویر" className="max-w-30 bg-white text-primary">
+        <Button
+          onClick={handleRemoveAvatar}
+          text="حذف تصویر"
+          className="max-w-30 bg-white text-primary"
+        >
           <Trash />
         </Button>
 
@@ -73,7 +100,11 @@ function AvatarModal({ isOpen, onClose }) {
             text="انصراف"
             className="w-30! h-10 text-white"
           ></Button>
-          <Button text="ذخیره تغییرات" className="h-10 text-white"></Button>
+          <Button
+            onClick={() => handleEditAvatar(onClose)}
+            text="ذخیره تغییرات"
+            className="h-10 text-white"
+          ></Button>
         </div>
       </div>
     </Modal>
