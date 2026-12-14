@@ -36,9 +36,9 @@ function AddressPage() {
           <Button
             onClick={openModal}
             text="افزودن آدرس جدید"
-            className="w-max! h-10 px-2.5 mr-auto bg-transparent text-secondary-300 border border-secondary-300"
+            className="w-max! h-12 px-2.5 mr-auto bg-transparent text-secondary-300 border border-secondary-300"
           >
-            <LocationAdd size={20} className="text-primary" />
+            <LocationAdd size={20} />
           </Button>
         </ProfileHead>
 
@@ -47,17 +47,27 @@ function AddressPage() {
         {isLoading === false && addresses.length === 0 && <NoAddress />}
 
         {/* Addresses */}
-        <div className="space-y-6 text-404040">
+        <div className="space-y-6 text-404040 mb-10">
           {!isLoading && addresses.length > 0 && (
-            <div className="space-y-8 mt-4">
-              {addresses.map((address, i) => (
-                <AddressCard
-                  userAddress={address}
-                  index={i}
-                  key={address._id}
-                />
-              ))}
-            </div>
+            <>
+              <div className="space-y-8 mt-4">
+                {addresses.map((address, i) => (
+                  <AddressCard
+                    userAddress={address}
+                    index={i}
+                    key={address._id}
+                  />
+                ))}
+              </div>
+
+              <Button
+                onClick={openModal}
+                text="افزودن آدرس جدید"
+                className="lg:hidden w-max! h-12 px-2.5 mr-auto bg-transparent text-secondary-300 border border-secondary-300"
+              >
+                <LocationAdd size={20} />
+              </Button>
+            </>
           )}
         </div>
       </div>

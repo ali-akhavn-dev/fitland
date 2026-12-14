@@ -2,7 +2,7 @@ import AddressMap from "@/components/common/Map/AddressMap";
 
 function AddressCard({ userAddress }) {
   return (
-    <div className="flex flex-col gap-6 lg:flex-row frame px-8 py-5">
+    <div className="flex flex-col gap-6 lg:flex-row frame px-5 lg:px-8 py-5">
       <div className="lg:w-75 xl:w-88 shrink-0">
         <AddressMap
           position={{ lat: userAddress.latitude, lng: userAddress.longitude }}
