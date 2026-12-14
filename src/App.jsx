@@ -1,6 +1,8 @@
 import { RouterProvider } from "react-router";
 import "./App.css";
 
+import "leaflet/dist/leaflet.css";
+
 import router from "./router";
 import { Toaster } from "sonner";
 

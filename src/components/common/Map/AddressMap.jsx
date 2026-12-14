@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import { MapContainer, TileLayer, useMapEvents } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
+import { MapContainer, useMapEvents } from "react-leaflet";
 
 import CustomMarker from "./customMarker";
+import ParsimapLayer from "./ParsimapLayer";
 
 function MapEvents({ onChangePosition, onMoveStart, onMoveEnd }) {
   useMapEvents({
@@ -22,7 +22,7 @@ function MapEvents({ onChangePosition, onMoveStart, onMoveEnd }) {
 
 function AddressMap({
   position,
-  zoom = 10,
+  zoom = 14,
   hasScroll = true,
   onChangePosition = () => {},
   dragging = true,
@@ -41,13 +41,9 @@ function AddressMap({
         zoomControl={zoomControl}
         scrollWheelZoom={hasScroll}
         dragging={dragging}
-        attributionControl={false}
         style={{ height, width: "100%", zIndex: 5 }}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+        <ParsimapLayer />
 
         <MapEvents
           onChangePosition={onChangePosition}
