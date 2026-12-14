@@ -16,6 +16,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import ProfilePage from "./pages/User/ProfilePage";
 import AccountPage from "./pages/User/AccountPage";
 import EditProfile from "./features/user/profile/components/EditProfile";
+import FavoritesPage from "./pages/User/FavoritesPage";
 
 const router = createBrowserRouter(
   [
@@ -84,7 +85,7 @@ const router = createBrowserRouter(
         },
         {
           path: "favorites",
-          element: <div>صفحه علاقه مندی</div>,
+          element: <FavoritesPage />,
           handle: { label: "علاقه مندی" },
         },
         {
