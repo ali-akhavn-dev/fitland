@@ -39,11 +39,11 @@ function AvatarModal({ isOpen, onClose }) {
       modalClassName="max-w-full lg:max-w-[680px] p-6 [&_.body]:space-y-4 [&>.header]:text-sm lg:[&>.header]:text-[20px] [&>.header>p]:font-IRANSansX-Regular [&>.header]:text-neutral-black [&>.body]:text-[#434343]"
     >
       {/* Preview */}
-      <div className="border-b border-cbcbcb pb-2">
-        <p>تصویر دلخواه خود را انتخاب کنید</p>
+      <div className="border-b border-cbcbcb pb-2 space-y-3 lg:space-y-0">
+        <p className="text-sm lg:text-base">تصویر دلخواه خود را انتخاب کنید</p>
 
         <div className="flex flex-col items-center gap-5 mx-auto">
-          <div className="relative size-40 shadow-[0_2px_15px_4px_rgba(0,0,0,0.1)] rounded-full">
+          <div className="relative size-35 lg:size-40 shadow-[0_2px_15px_4px_rgba(0,0,0,0.1)] rounded-full">
             <img
               className="size-full object-cover rounded-full"
               src={avatarSrc}
@@ -65,7 +65,7 @@ function AvatarModal({ isOpen, onClose }) {
             <Button
               onClick={() => inputRef.current?.click()}
               text="انتخاب تصویر"
-              className="w-45! h-12 bg-white text-sm border border-cbcbcb text-secondary-900 mb-3"
+              className="w-40! h-10 lg:w-45! lg:h-12 bg-white text-sm border border-cbcbcb text-secondary-900 mb-3"
             >
               <DocumentUpload size={20} />
             </Button>
@@ -81,12 +81,12 @@ function AvatarModal({ isOpen, onClose }) {
         <Button
           onClick={handleRemoveAvatar}
           text="حذف تصویر"
-          className="max-w-30 bg-white text-primary"
+          className="max-w-30 bg-white text-primary text-sm lg:text-base"
         >
-          <Trash />
+          <Trash className="size-5 lg:size-6" />
         </Button>
 
-        <div className="flex-ic gap-3">
+        <div className="flex-ic gap-3 text-sm lg:text-base">
           <Button
             onClick={handleCancel}
             text="انصراف"
