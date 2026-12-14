@@ -10,6 +10,7 @@ import Button from "@/components/ui/Button/Button";
 import { CartContext } from "@/context/Cart";
 import CartModal from "@/features/cart/components/CartModal";
 import DotsFade from "@/components/ui/Icon/DotsFade";
+import useToggleFavorites from "@/features/user/favorites/hooks/useToggleFavorites";
 
 function ProductActions({ product, variant }) {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -28,6 +29,8 @@ function ProductActions({ product, variant }) {
 
   const cartItem = getActiveCartItem(product, variant);
   const cartProduct = { product, variant };
+
+  const { liked, toggleLike } = useToggleFavorites(product);
 
   const handleAddToCart = () => {
     openModal();
@@ -95,8 +98,14 @@ function ProductActions({ product, variant }) {
             <Share size={24} />
           </button>
 
-          <button className="flex size-10 items-center justify-center">
-            <Heart size={24} className="" />
+          <button
+            onClick={toggleLike}
+            className="flex size-10 items-center justify-center"
+          >
+            <Heart
+              size={24}
+              className={liked ? "text-red-500 fill-red-500" : ""}
+            />
           </button>
         </div>
 
