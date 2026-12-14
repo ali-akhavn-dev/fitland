@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import api from "@/services/api";
-import { API_KEY, MAP_BASE_URL } from "@/constants/map";
+import { MAP_BASE_URL } from "@/constants/map";
 
 const getAllProvince = async (signal) => {
   const { data } = await api.get("/locations/provinces", { signal });
@@ -42,7 +42,7 @@ const deleteUserAddress = async (addressId) => {
 
 const getReverseGeocode = async (lat, lng) => {
   const params = new URLSearchParams({
-    key: API_KEY,
+    key: import.meta.env.VITE_MAP_API_KEY,
     location: `${lng},${lat}`,
     local_address: true,
     approx_address: true,
