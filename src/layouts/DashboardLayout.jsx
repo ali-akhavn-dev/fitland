@@ -16,7 +16,6 @@ function DashboardLayout() {
       <CartProvider>
         <ScrollRestoration />
         <div>
-          {/* {isDesktopSize && <Header />} */}
           {<Header hasSearchBox={isDesktopSize ? true : false} />}
 
           <main>
