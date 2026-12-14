@@ -17,6 +17,7 @@ import ProfilePage from "./pages/User/ProfilePage";
 import AccountPage from "./pages/User/AccountPage";
 import EditProfile from "./features/user/profile/components/EditProfile";
 import FavoritesPage from "./pages/User/FavoritesPage";
+import AddressPage from "./pages/User/AddressPage";
 
 const router = createBrowserRouter(
   [
@@ -90,7 +91,7 @@ const router = createBrowserRouter(
         },
         {
           path: "addresses",
-          element: <div>صفحه آدرس ها</div>,
+          element: <AddressPage />,
           handle: { label: "آدرس ها" },
         },
       ],

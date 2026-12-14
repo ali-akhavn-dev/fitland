@@ -15,9 +15,7 @@ function AddressForm({ position, setStep, onReset, onRefresh }) {
   const {
     addressForm,
     cities,
-    loadingCities,
     isRecipient,
-    error,
     checkValidation,
     handleChangeAddress,
     handleChangeRecipient,
