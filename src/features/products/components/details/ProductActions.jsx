@@ -11,6 +11,7 @@ import { CartContext } from "@/context/Cart";
 import CartModal from "@/features/cart/components/CartModal";
 import DotsFade from "@/components/ui/Icon/DotsFade";
 import useToggleFavorites from "@/features/user/favorites/hooks/useToggleFavorites";
+import Tooltip from "@/components/ui/Tooltip";
 
 function ProductActions({ product, variant }) {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -94,19 +95,23 @@ function ProductActions({ product, variant }) {
         )}
 
         <div className="flex-ic justify-end gap-4 col-span-full row-start-1 lg:order-1">
-          <button className="flex size-10 items-center justify-center">
-            <Share size={24} />
-          </button>
+          <Tooltip message="اشتراک‌گذاری">
+            <button className="flex size-10 items-center justify-center">
+              <Share size={24} />
+            </button>
+          </Tooltip>
 
-          <button
-            onClick={toggleLike}
-            className="flex size-10 items-center justify-center"
-          >
-            <Heart
-              size={24}
-              className={liked ? "text-red-500 fill-red-500" : ""}
-            />
-          </button>
+          <Tooltip message="علاقه‌مندی">
+            <button
+              onClick={toggleLike}
+              className="flex size-10 items-center justify-center"
+            >
+              <Heart
+                size={24}
+                className={liked ? "text-red-500 fill-red-500" : ""}
+              />
+            </button>
+          </Tooltip>
         </div>
 
         {!cartItem && (

@@ -208,6 +208,21 @@
     @apply flex-center cursor-pointer;
   }
 
+  .tooltip-wrapper {
+    @apply relative inline-block;
+  }
+  .tooltip {
+    @apply hidden lg:block absolute left-1/2 z-10 -translate-x-1/2 bg-secondary text-white p-2 rounded-lg;
+  }
+  .tooltip-top {
+    @apply bottom-full mb-3;
+  }
+
+  .tooltip-bottom {
+    @apply top-full mt-3;
+  }
+
+
   /* ----- Auth ----- */
   .auth-form-title {
     @apply font-IRANSansX-DemiBold lg:font-IRANSansX-Medium text-lg lg:text-[28px];
