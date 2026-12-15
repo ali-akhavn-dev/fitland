@@ -18,6 +18,7 @@ import AccountPage from "./pages/User/AccountPage";
 import EditProfile from "./features/user/profile/components/EditProfile";
 import FavoritesPage from "./pages/User/FavoritesPage";
 import AddressPage from "./pages/User/AddressPage";
+import CommentsPage from "./pages/User/CommentsPage";
 
 const router = createBrowserRouter(
   [
@@ -93,6 +94,11 @@ const router = createBrowserRouter(
           path: "addresses",
           element: <AddressPage />,
           handle: { label: "آدرس ها" },
+        },
+        {
+          path: "comments",
+          element: <CommentsPage />,
+          handle: { label: "دیدگاه‌ها و نظرات" },
         },
       ],
     },

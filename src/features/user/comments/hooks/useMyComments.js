@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { getMyComments } from "../services";
+import { getMyComments } from "../services/myComments.service";
 
 function useMyComments(limit = 6) {
   const [myComments, setMyComments] = useState([]);
@@ -9,23 +9,22 @@ function useMyComments(limit = 6) {
   const [loadingMore, setLoadingMore] = useState(null);
   const [error, setError] = useState(null);
 
-  const abortRef = useRef(null);
+  const controllerRef = useRef(null);
 
   const fetchComments = async (cursor) => {
     const hasLoadMore = Boolean(cursor);
     const controller = new AbortController();
     const { signal } = controller;
-    abortRef.current = controller;
+    controllerRef.current = controller;
 
     setError(null);
     hasLoadMore ? setLoadingMore(true) : setLoading(true);
-
     try {
-      const res = await getMyComments(limit);
+      const res = await getMyComments(cursor, limit, signal);
       if (signal.aborted) return;
 
       const newComments = res.data.comments;
-      console.log(newComments);
+
       if (res.success) {
         setMyComments((prev) =>
           hasLoadMore ? [...prev, ...newComments] : newComments,
@@ -33,7 +32,6 @@ function useMyComments(limit = 6) {
         setPagination(res.data.pagination);
       }
     } catch (error) {
-      console.log(error);
       if (signal.aborted) return;
       setError(
         hasLoadMore ? "خطا در دریافت نظرات بیشتر" : "خطا در دریافت نظرات",
@@ -52,7 +50,6 @@ function useMyComments(limit = 6) {
       return;
     }
 
-    console.log(pagination.nextCursor);
     fetchComments(pagination.nextCursor);
   };
 
@@ -60,7 +57,7 @@ function useMyComments(limit = 6) {
     fetchComments();
 
     return () => {
-      abortRef.current.abort();
+      controllerRef.current.abort();
     };
   }, []);
 
