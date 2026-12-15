@@ -45,7 +45,15 @@ function AddressPage() {
         {isLoading && <AddressCardSkelton />}
 
         {isLoading === false && addresses.length === 0 && (
-          <NoUserData text="شما هیچ آدرسی را ثبت نکرده‌اید :(" />
+          <NoUserData text="شما هیچ آدرسی را ثبت نکرده‌اید :(">
+            <Button
+              onClick={openModal}
+              text="افزودن آدرس جدید"
+              className="lg:hidden w-max! h-12 px-2.5 bg-transparent text-secondary-300 border border-secondary-300"
+            >
+              <LocationAdd size={20} />
+            </Button>
+          </NoUserData>
         )}
 
         {/* Addresses */}
