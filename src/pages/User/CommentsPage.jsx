@@ -5,9 +5,9 @@ import ProfileReturn from "@/components/common/User/ProfileReturn";
 import Dots from "@/components/ui/Icon/Dots";
 import CommentCardSkelton from "@/components/ui/Skelton/CommentCardSkelton";
 import CommentProductCard from "@/features/user/comments/components/CommentProductCard";
-import NoComments from "@/features/user/comments/components/NoComments";
 import useMyComments from "@/features/user/comments/hooks/useMyComments";
 import useReturn from "@/features/user/profile/hooks/useReturn";
+import NoUserData from "@/components/common/User/NoUserData";
 
 function CommentsPage() {
   const { label, goBack } = useReturn();
@@ -65,7 +65,9 @@ function CommentsPage() {
         </div>
       )}
 
-      {loading === false && myComments.length === 0 && <NoComments />}
+      {loading === false && myComments.length === 0 && (
+        <NoUserData text="شما هیچ نظری را ثبت نکردید :(" />
+      )}
 
       {!loading && !error && myComments.length > 0 && (
         <div className="grid gap-4 md:gap-6 md:grid-cols-2 xl:grid-cols-3 mb-8 frame p-4.5 lg:p-6">

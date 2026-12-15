@@ -4,11 +4,11 @@ import ProfileHead from "@/components/common/User/ProfileHead";
 import ProfileReturn from "@/components/common/User/ProfileReturn";
 import Dots from "@/components/ui/Icon/Dots";
 import FavoriteProductCard from "@/features/user/favorites/components/FavoriteProductCard";
-import NoWishlist from "@/features/user/favorites/components/NoWishlist";
 import useFavorites from "@/features/user/favorites/hooks/useFavorites";
 import useReturn from "@/features/user/profile/hooks/useReturn";
 import ProductCardSkelton from "@/components/ui/Skelton/ProductCardSkelton";
 import { LIMIT } from "@/constants/favorites";
+import NoUserData from "@/components/common/User/NoUserData";
 
 function FavoritesPage() {
   const { label, goBack } = useReturn();
@@ -66,7 +66,9 @@ function FavoritesPage() {
         </div>
       )}
 
-      {loading === false && wishlist.length === 0 && <NoWishlist />}
+      {loading === false && wishlist.length === 0 && (
+        <NoUserData text="شما هیچ کالایی را به موردعلاقه ها اضافه نکردید :(" />
+      )}
 
       <div className="grid gap-4 md:gap-6 md:grid-cols-2 xl:grid-cols-3 mb-8">
         {!loading &&

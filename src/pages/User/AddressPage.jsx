@@ -9,8 +9,8 @@ import ProfileReturn from "@/components/common/User/ProfileReturn";
 import ProfileHead from "@/components/common/User/ProfileHead";
 import Button from "@/components/ui/Button/Button";
 import AddressCard from "@/features/checkout/components/AddressCard";
-import NoAddress from "@/features/user/addresses/components/NoAddress";
 import AddressCardSkelton from "@/components/ui/Skelton/AddressCardSkelton";
+import NoUserData from "@/components/common/User/NoUserData";
 
 function AddressPage() {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -44,7 +44,9 @@ function AddressPage() {
 
         {isLoading && <AddressCardSkelton />}
 
-        {isLoading === false && addresses.length === 0 && <NoAddress />}
+        {isLoading === false && addresses.length === 0 && (
+          <NoUserData text="شما هیچ آدرسی را ثبت نکرده‌اید :(" />
+        )}
 
         {/* Addresses */}
         <div className="space-y-6 text-404040 mb-10">
