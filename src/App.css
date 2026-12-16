@@ -56,7 +56,7 @@
   }
 
   input {
-    @apply outline-none;
+    @apply outline-none focus:outline-none;
   }
 
   input[type="range"]::-webkit-slider-thumb {
