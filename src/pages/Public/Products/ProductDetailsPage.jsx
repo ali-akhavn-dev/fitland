@@ -8,27 +8,30 @@ import ProductFeatures from "@/features/products/components/details/ProductFeatu
 import ProductComments from "@/features/comments/components/ProductComments";
 import RelatedProducts from "@/features/products/components/details/RelatedProducts";
 import BenefitsSection from "@/components/templates/Home/BenefitsSection";
+import DetailsMetadata from "@/features/products/components/DetailsMetadata";
 
 function ProductDetailsPage() {
   const { productSlug } = useParams();
   const { product, isLoading, error } = useProduct(productSlug);
 
   return (
-    !isLoading &&
-    !error &&
-    product && (
-      <>
-        <div className="container">
-          <ProductInfo product={product} />
-          <ProductNavigation />
-          <ProductFeatures customFields={product?.customFields} />
-          <ProductDescription description={product?.description} />
-          <ProductComments productId={product?._id} />
-          <RelatedProducts />
-        </div>
-        <BenefitsSection className="my-20" />
-      </>
-    )
+    <>
+      <DetailsMetadata />
+
+      {!isLoading && !error && product && (
+        <>
+          <div className="container">
+            <ProductInfo product={product} />
+            <ProductNavigation />
+            <ProductFeatures customFields={product?.customFields} />
+            <ProductDescription description={product?.description} />
+            <ProductComments productId={product?._id} />
+            <RelatedProducts />
+          </div>
+          <BenefitsSection className="my-20" />
+        </>
+      )}
+    </>
   );
 }
 

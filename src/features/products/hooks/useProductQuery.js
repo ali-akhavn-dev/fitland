@@ -24,7 +24,6 @@ function useProductQuery() {
   const toggleArrayFilter = (key, value) => {
     updateQuery((params) => {
       const currentValues = params.getAll(key);
-      console.log(currentValues);
 
       const nextValues = currentValues.includes(value)
         ? currentValues.filter((currentValue) => currentValue !== value)

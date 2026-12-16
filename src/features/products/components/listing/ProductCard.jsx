@@ -24,6 +24,7 @@ function ProductCard({
       <Link
         to={`/product/${slug}`}
         className={`relative ${mobileDir === "col" ? "min-w-full" : "max-w-34 sm:max-w-42 md:max-w-max max-[380px]:max-w-26 md:min-w-full md:min-h-70"} shrink-0`}
+        state={name}
       >
         {discount > 0 && (
           <div className="absolute top-0 right-0 flex-center text-[10px] md:text-sm text-white bg-primary w-10 h-4.5 md:w-18 md:h-7.25 rounded-bl-medium">
@@ -44,6 +45,7 @@ function ProductCard({
           <Link
             to={`/product/${slug}`}
             className="text-xs md:text-base leading-5 md:leading-6 line-clamp-2"
+            state={name}
           >
             {name}
           </Link>

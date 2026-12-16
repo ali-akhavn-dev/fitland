@@ -16,6 +16,7 @@ function MegaMenu({ category }) {
               <Link
                 to={`category/${category.slug}/${subCategory.slug}`}
                 className="text-primary text-xs"
+                state={subCategory}
               >
                 {subCategory.title}
               </Link>
@@ -27,6 +28,7 @@ function MegaMenu({ category }) {
                   >
                     <Link
                       to={`category/${category.slug}/${subCategory.slug}/${leaf.slug}`}
+                      state={leaf}
                     >
                       {leaf.title}
                     </Link>

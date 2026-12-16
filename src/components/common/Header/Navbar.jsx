@@ -37,6 +37,7 @@ function Navbar() {
                 className={({ isActive }) => (isActive ? "text-primary" : "")}
                 to={`/category/${category.slug}`}
                 preventScrollReset
+                state={activeCategory}
               >
                 {category.title}
               </NavLink>
