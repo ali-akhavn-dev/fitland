@@ -9,6 +9,7 @@ import ProductComments from "@/features/comments/components/ProductComments";
 import RelatedProducts from "@/features/products/components/details/RelatedProducts";
 import BenefitsSection from "@/components/templates/Home/BenefitsSection";
 import DetailsMetadata from "@/features/products/components/DetailsMetadata";
+import Loader from "@/components/common/Loader";
 
 function ProductDetailsPage() {
   const { productSlug } = useParams();
@@ -17,6 +18,8 @@ function ProductDetailsPage() {
   return (
     <>
       <DetailsMetadata />
+
+      {isLoading && <Loader size={48} />}
 
       {!isLoading && !error && product && (
         <>
