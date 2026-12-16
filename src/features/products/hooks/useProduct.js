@@ -22,7 +22,6 @@ function useProduct(slug) {
       } catch (err) {
         if (signal.aborted) return;
         setError(err?.data?.message ?? "خطا در دریافت محصول");
-        
       } finally {
         if (!signal.aborted) {
           setIsLoading(false);
