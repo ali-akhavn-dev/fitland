@@ -1,12 +1,17 @@
-import { startTransition, useActionState, useEffect } from "react";
+import { startTransition, useActionState, useContext, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
 
 import { toast } from "sonner";
 
 import { toggleLikeAction } from "../actions";
-
+import { AuthContext } from "@/context/Auth";
 
 function useToggleFavorites(product) {
+  const { user } = useContext(AuthContext);
   const [liked, dispatchLike] = useActionState(toggleLikeAction, false);
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const addToFavorites = () => {
     startTransition(() => {
@@ -22,6 +27,17 @@ function useToggleFavorites(product) {
   };
 
   const toggleLike = () => {
+    if (!user) {
+      return toast.warning("ابتدا باید باید لاگین کنید", {
+        action: {
+          label: "ورود به حساب",
+          onClick: () => {
+            navigate(`/auth?redirect=${encodeURIComponent(location.pathname)}`);
+          },
+        },
+      });
+    }
+
     if (liked) {
       deleteFromFavorites();
     } else {

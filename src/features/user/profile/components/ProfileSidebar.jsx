@@ -27,7 +27,7 @@ function ProfileSidebar() {
   const openModal = () => setIsOpenModal(true);
 
   return (
-    <div className="sticky top-5 z-10 overflow-hidden max-h-max rounded-medium  pb-6 lg:shadow-[0_4px_25px_4px_rgba(0,0,0,0.06)]">
+    <div className="sticky top-5 z-10 overflow-hidden h-max rounded-medium  pb-6 lg:shadow-[0_4px_25px_4px_rgba(0,0,0,0.06)]">
       <ProfileAvatar user={user} />
 
       {/* Menus */}
