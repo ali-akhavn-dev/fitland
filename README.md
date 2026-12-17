@@ -12,11 +12,6 @@
   <img src="https://img.shields.io/badge/Axios-671ddf?style=for-the-badge&logo=axios&logoColor=white" alt="Axios" />
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Status-Under_Development-orange" alt="Status" />
-  <img src="https://img.shields.io/badge/Language-Persian-009688?style=flat-square" alt="Persian language" />
-</p>
-
   <a href="https://ali-akhavn-dev.github.io/fitland/">
     <img src="https://img.shields.io/badge/Live_Demo-Visit-2ea44f?style=for-the-badge" alt="Live Demo" />
   </a>
@@ -60,7 +55,7 @@ The app brings together product browsing, search, user account management, shopp
 - **Related products:** Discover related items from a product's detail page.
 - **Shopping cart:** Manage cart items, selected variants, and quantities, with totals kept in sync with the backend.
 - **Checkout address selection:** Choose a delivery location on a map, enter or edit the address, and save it to the user's account.
-- **User account panel:** Edit user profile information and change or remove the account avatar.
+- **User account panel:** Edit user profile information, change or remove the account avatar, add products to favorites, and view the user's comments.
 
 ## Product Details
 
@@ -95,6 +90,8 @@ The user account panel includes profile management features:
 - Edit user information.
 - Change the account avatar.
 - Remove the account avatar.
+- Add products to the favorites list.
+- View the user's product comments.
 
 ## OTP Authentication
 
@@ -122,6 +119,10 @@ Registration and login with one-time passwords (OTP) are implemented:
 ### Product Details
 
 ![Product Details](./docs/screenshots/details.png)
+
+### Profile
+
+![Profile](./docs/screenshots/profile.png)
 
 ## Tech Stack
 
@@ -180,7 +181,7 @@ frontend/
 │   ├── components/                    # Shared and reusable UI components
 │   ├── constants/                     # App-wide constants
 │   ├── context/                        # React context and shared state
-│   ├── features/                       # Feature-focused frontend modules
+│   ├── features/                       # Feature-focused modules
 │   │   ├── auth/                       # OTP sign-up and login
 │   │   ├── cart/                       # Shopping cart UI and behavior
 │   │   ├── checkout/                   # Checkout and address selection
@@ -189,7 +190,11 @@ frontend/
 │   │   ├── products/                   # Product catalog and details
 │   │   ├── search/                     # Product search
 │   │   └── user/                       # User account features
-│   │       └── profile/                # User profile and avatar management
+│   │       ├── profile/                # User profile and avatar management
+│   │       ├── comments/               # User's comments
+│   │       ├── favorites/              # Favorite products
+│   │       └── addresses/              # Saved user addresses
+│   │
 │   ├── hooks/                          # Reusable React hooks
 │   ├── layouts/                        # Shared page layouts
 │   ├── pages/                          # Route-level pages, including checkout
@@ -199,12 +204,12 @@ frontend/
 │   ├── App.jsx                         # Root application component
 │   ├── main.jsx                        # Frontend entry point
 │   └── router.jsx                      # Route definitions
-├── .gitignore                          # Git exclusions
-├── eslint.config.js                    # ESLint configuration
-├── index.html                          # Vite HTML entry
+├── .gitignore
+├── eslint.config.js
+├── index.html
 ├── jsconfig.json                       # JavaScript project configuration
-├── package-lock.json                   # Locked dependency versions
-├── package.json                        # Scripts and dependencies
+├── package-lock.json
+├── package.json
 └── README.md
 ```
 
